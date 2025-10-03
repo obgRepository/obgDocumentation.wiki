@@ -1,5 +1,3 @@
-# **EOI & CIF Process Requirements**
-
 ## **EOI (Expression of Interest) Requirements**
 
 1. **EOI Link Generation Form**
@@ -117,7 +115,4 @@
     * Only when both are checked → allow users to generate RF and send RF for signature (Customer / Developer).
 
 ---
-
-✅ This version is **well-structured, grouped by EOI & CIF**, and easy to understand.
-
-Would you like me to also create a **visual flow diagram** (Mermaid or Lucidchart style) for the EOI process (submission → approvals → unit allocation) so your team can see the process flow at a glance?
+@Author - Ankit Garg
