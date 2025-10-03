@@ -1,13 +1,5 @@
 # EOI to Booking Process - Flowchart Diagram
 
-## How to Use This Diagram
-
-This file contains a **Mermaid diagram** that can be:
-1. **Viewed directly** in GitHub, GitLab, or any Mermaid-compatible markdown viewer
-2. **Imported into LucidChart** using the Mermaid import feature
-3. **Converted to image** using online tools like https://mermaid.live
-4. **Embedded in Confluence** or other documentation platforms
-
 ---
 
 ## Complete EOI to Booking Process Flow
@@ -570,31 +562,6 @@ flowchart LR
     class DocuSign,Email,Slack,Push externalStyle
     class Cust,Agent,Agency,Ops,Finance,Compliance,PM userStyle
 ```
-
----
-
-## How to Import into LucidChart
-
-### Method 1: Direct Import
-1. Go to LucidChart (https://www.lucidchart.com)
-2. Create a new document
-3. Click **Import** → **Import from Mermaid**
-4. Copy and paste any of the diagrams above
-5. Click **Import**
-6. LucidChart will convert it to an editable diagram
-
-### Method 2: Using Mermaid Live Editor
-1. Go to https://mermaid.live
-2. Paste any diagram code from above
-3. Click **Export** → **PNG** or **SVG**
-4. Import the image into LucidChart
-5. Trace over it or use as reference
-
-### Method 3: Manual Recreation
-1. Use this document as a reference
-2. Recreate the flow in LucidChart using their shapes
-3. Follow the same structure and decision points
-4. Apply colors as indicated in the class definitions
 
 ---
 
