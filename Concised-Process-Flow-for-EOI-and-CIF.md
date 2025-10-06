@@ -9,7 +9,6 @@ This document contains high-level, executive summary flowcharts for management m
 
 ```mermaid
 flowchart TB
-    subgraph Submission["EOI SUBMISSION & APPROVAL - Horizontal Flow"]
         direction LR
         Start([Generate<br/>EOI Link]) --> TypeSelect[Select Type:<br/>Direct/Agency]
         TypeSelect --> Fill[Customer<br/>Fills EOI]
