@@ -10,10 +10,9 @@ This document contains high-level, executive summary flowcharts for management m
 ```mermaid
 flowchart LR
     Start([Generate<br/>EOI Link]) --> TypeSelect[Select Type:<br/>Direct/Agency]
-    TypeSelect --> Fill[Customer<br/>Fills EOI]
-    Fill --> Submit[EOI<br/>Submitted]
-    Submit --> NotifyAll[Notify All<br/>Customer+Agency<br/>+PM+OBG Agent]
-    NotifyAll --> Approval{3-Tier Approval<br/>Finance+Operations<br/>+PM if payment short}
+    TypeSelect --> Fill[Customer<br/>Fills and Submit EOI]
+    Fill --> NotifyAll[Notify All<br/>Customer+Agency<br/>+PM+OBG Agent]
+    NotifyAll --> Approval{3-Tier Approval<br/>Finance+Operations<br/>+PM if payment < EOI amount}
     
     Approval --> |Rejected| NotifyReject[Notify All<br/>Rejection]
     NotifyReject --> End1([End])
@@ -61,61 +60,50 @@ flowchart LR
 ## 2. CIF & Booking Process - High Level Flow
 
 ```mermaid
-flowchart TB
-    Start([CIF Link Sent]) --> Track1[Status: CIF Link Sent]
-    Track1 --> Fill[Customer Fills CIF]
-    Fill --> Track2[Status: CIF Received]
+flowchart LR
+    Start([CIF Link<br/>Sent]) --> Fill[Customer<br/>Fills CIF]
+     Fill --> NotifyAll[Notify All<br/>Customer+Agency<br/>+PM+OBG Agent]
+    NotifyAll --> Verify[Operations<br/>Verifies and Create Booking]
     
-    Track2 --> Verify[Operations Verifies<br/>Payment + Details]
-    Verify --> Booking[Create Booking]
-    
-    Booking --> Gates{Gate Check<br/>☑ Booking Fees - Finance<br/>☑ AML Approved - Compliance}
-    Gates --> |Not Ready| Wait[Wait for Clearance]
+    Booking --> Gates{Gate Check<br/>☑ Booking Fees<br/>☑ AML Approved}
+    Gates --> |Not Ready| Wait[Wait]
     Wait --> Gates
     
-    Gates --> |Both Checked| RFFlow[RF Document Flow]
+    Gates --> |Ready| RFStart[RF Process]
     
-    subgraph RF["RF WORKFLOW"]
-        direction LR
-        RF1[RF→Customer<br/>Sent] --> RF2[RF→Customer<br/>Received]
-        RF2 --> RF3[RF→Developer<br/>Sent]
-        RF3 --> RF4[RF→Developer<br/>Received]
-    end
+    RFStart --> RF1[RF→Customer<br/>Sent]
+    RF1 --> RF2[RF→Customer<br/>Received]
+    RF2 --> RF3[RF→Developer<br/>Sent]
+    RF3 --> RF4[RF→Developer<br/>Received]
     
-    RFFlow --> RF
-    RF --> Notify[Notify: PM & Ops Team<br/>Slack + Push + Email]
+    RF4 --> Notify[Notify:<br/>PM & Ops]
     
-    Notify --> SPAFlow[SPA Document Flow]
+    Notify --> SPAStart[SPA Process]
     
-    subgraph SPA["SPA WORKFLOW"]
-        direction LR
-        SPA1[SPA→Customer<br/>Sent] --> SPA2[SPA→Customer<br/>Received]
-        SPA2 --> SPA3[SPA→Developer<br/>Sent]
-        SPA3 --> SPA4[SPA→Developer<br/>Received]
-    end
+    SPAStart --> SPA1[SPA→Customer<br/>Sent]
+    SPA1 --> SPA2[SPA→Customer<br/>Received]
+    SPA2 --> SPA3[SPA→Developer<br/>Sent]
+    SPA3 --> SPA4[SPA→Developer<br/>Received]
     
-    SPAFlow --> SPA
-    SPA --> Commission{Commission<br/>Paid?}
+    SPA4 --> Commission{Commission<br/>Paid?}
     
-    Commission --> |Yes| Complete[✓ Commission Paid<br/>Deal Complete]
-    Commission --> |No| Pending[⚠ Commission Pending<br/>Awaiting Payment]
+    Commission --> |Yes| Complete[✓ Complete]
+    Commission --> |No| Pending[⚠ Pending]
     
     Complete --> End([End])
-    Pending -.Monitor.-> Commission
+    Pending -.-> Commission
     
     classDef trackStyle fill:#E6E6FA,stroke:#9370DB,stroke-width:2px
     classDef processStyle fill:#87CEEB,stroke:#4682B4,stroke-width:2px
     classDef gateStyle fill:#FFD700,stroke:#FF8C00,stroke-width:3px
     classDef successStyle fill:#90EE90,stroke:#228B22,stroke-width:2px
     classDef warningStyle fill:#FFE5B4,stroke:#FF8C00,stroke-width:2px
-    classDef subgraphStyle fill:#F5F5F5,stroke:#999,stroke-width:2px
     
-    class Track1,Track2 trackStyle
-    class Fill,Verify,Booking,Notify,RFFlow,SPAFlow processStyle
+    class Track1,RF1,RF2,RF3,RF4,SPA1,SPA2,SPA3,SPA4 trackStyle
+    class Fill,Verify,Booking,Notify,RFStart,SPAStart processStyle
     class Gates,Commission gateStyle
     class Complete,End successStyle
     class Pending warningStyle
-    class RF1,RF2,RF3,RF4,SPA1,SPA2,SPA3,SPA4 trackStyle
 ```
 
 ---
