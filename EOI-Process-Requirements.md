@@ -177,13 +177,8 @@ flowchart TD
     Track1 --> Fill[Customer Fills CIF]
     Fill --> Track2[Status: CIF Received]
     
-    Track2 --> Verify[Operations Verifies<br/>Payment + Details]
+    Track2 --> Verify[Operations Verifies<br/>Details + Finance verifies Payment]
     
-    Verify --> Discount{Extra Discount<br/>Requested?}
-    
-    Discount --> |Yes| DiscountApproval{Manager Approves<br/>Extra Discount?<br/>Adjusted in Agency Commission}
-    DiscountApproval --> |No| Verify
-    DiscountApproval --> |Yes| UpdateSO[Update Same Sales Offer<br/>Version Control]
     UpdateSO --> Notify1[Notify: Customer, Agent/Agency]
     Notify1 --> Booking
     
