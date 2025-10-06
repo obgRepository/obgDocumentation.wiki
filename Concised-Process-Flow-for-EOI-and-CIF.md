@@ -9,17 +9,17 @@ This document contains high-level, executive summary flowcharts for management m
 
 ```mermaid
 flowchart LR
-    Start([Generate<br/>EOI Link]) --> Options{Select Option}
+    Start([Generate<br/>EOI Link])
     
-    Options --> |1| Opt1[1. Project Specific]
-    Options --> |2| Opt2[2. Agent Specific]
-    Options --> |3| Opt3[3. Company Level]
+    Start --> |1| Opt1[1. Project Specific]
+    Start --> |2| Opt2[2. Agent Specific]
+    Start --> |3| Opt3[3. Company Level]
+  
     
-    Opt1 --> TypeSelect[Select Type:<br/>Obg/Ext. Agency]
-    Opt2 --> TypeSelect
-    Opt3 --> TypeSelect
-    
-    TypeSelect --> Fill[FILL Form Submission with Payment details.]
+    Opt1 --> Fill[Fill Form and submit with Payment details.]
+    Opt2
+    Opt3
+
     Fill --> NotifyAll[Notify All<br/>Customer+Agency<br/>+PM+OBG Agent]
     Fill --> Approval{3-Tier Approval<br/>• Finance<br/>• Operations<br/>• PM if payment < EOI amount}
 
