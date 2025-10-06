@@ -171,58 +171,39 @@ flowchart TD
 ## 2. CIF & Booking Process - High Level Flow
 
 ```mermaid
-flowchart TD
+flowchart LR
     Start([CIF Link Sent]) --> Track1[Status: CIF Link Sent]
-    
-    Track1 --> Fill[Customer Fills CIF]
+    Track1 --> Fill[Customer<br/>Fills CIF]
     Fill --> Track2[Status: CIF Received]
     
-    Track2 --> Verify[Operations Verifies<br/>Details + Finance verifies Payment]
+    Track2 --> Verify[Operations<br/>Verifies]
+    Verify --> Booking[Create<br/>Booking]
     
-    UpdateSO --> Notify1[Notify: Customer, Agent/Agency]
-    Notify1 --> Booking
-    
-    Discount --> |No| Booking[Operations Creates Booking]
-    
-    Booking --> Gates{Gate Check<br/>□ Booking Fees Collected - Finance<br/>□ AML Approved - Compliance}
-    
-    Gates --> |Not Ready| Wait[Wait for Clearance]
+    Booking --> Gates{Gate Check<br/>☑ Booking Fees<br/>☑ AML Approved}
+    Gates --> |Not Ready| Wait[Wait]
     Wait --> Gates
     
-    Gates --> |Both Checked| GenRF[Generate RF]
+    Gates --> |Ready| GenRF[Generate<br/>RF]
     
-    GenRF --> Track3[Status: RF Sent to Customer]
-    Track3 --> WaitCustRF[Wait for Customer Signature]
+    GenRF --> Track3[Status:<br/>RF→Customer<br/>Sent]
+    Track3 --> Track4[Status:<br/>RF→Customer<br/>Received]
+    Track4 --> Track5[Status:<br/>RF→Developer<br/>Sent]
+    Track5 --> Track6[Status:<br/>RF→Developer<br/>Received]
     
-    WaitCustRF --> Track4[Status: RF Received from Customer]
-    Track4 --> SendDevRF[Send RF to Developer]
+    Track6 --> Notify[Notify:<br/>PM & Team]
+    Notify --> GenSPA[Generate<br/>SPA]
     
-    SendDevRF --> Track5[Status: RF Sent to Developer]
-    Track5 --> WaitDevRF[Wait for Developer Signature]
-    
-    WaitDevRF --> Track6[Status: RF Received from Developer]
-    Track6 --> Notify2[Notify: PM, Ops Team<br/>Slack + Push + Email]
-    
-    Notify2 --> GenSPA[Generate SPA]
-    GenSPA --> Track7[Status: SPA Sent to Customer]
-    
-    Track7 --> WaitCustSPA[Wait for Customer Signature]
-    WaitCustSPA --> Track8[Status: SPA Received from Customer]
-    
-    Track8 --> SendDevSPA[Send SPA to Developer]
-    SendDevSPA --> Track9[Status: SPA Sent to Developer]
-    
-    Track9 --> WaitDevSPA[Wait for Developer Signature]
-    WaitDevSPA --> Track10[Status: SPA Received from Developer]
+    GenSPA --> Track7[Status:<br/>SPA→Customer<br/>Sent]
+    Track7 --> Track8[Status:<br/>SPA→Customer<br/>Received]
+    Track8 --> Track9[Status:<br/>SPA→Developer<br/>Sent]
+    Track9 --> Track10[Status:<br/>SPA→Developer<br/>Received]
     
     Track10 --> Commission{Commission<br/>Paid?}
+    Commission --> |Yes| Complete[✓ Complete]
+    Commission --> |No| Pending[⚠ Pending]
     
-    Commission --> |Yes| Complete[✓ Commission Paid<br/>Status: Completed]
-    Commission --> |No| Pending[⚠ Commission Pending<br/>Status: Awaiting Payment]
-    
-    Complete --> End([End: Deal Complete])
-    Pending --> Monitor[Manager Monitors<br/>Payment Status]
-    Monitor --> Commission
+    Complete --> End([End])
+    Pending -.-> Commission
     
     classDef trackStyle fill:#E6E6FA,stroke:#9370DB,stroke-width:2px
     classDef processStyle fill:#87CEEB,stroke:#4682B4,stroke-width:2px
@@ -231,10 +212,10 @@ flowchart TD
     classDef warningStyle fill:#FFE5B4,stroke:#FF8C00,stroke-width:2px
     
     class Track1,Track2,Track3,Track4,Track5,Track6,Track7,Track8,Track9,Track10 trackStyle
-    class Fill,Verify,Booking,GenRF,GenSPA processStyle
-    class Gates,Discount,DiscountApproval,Commission gateStyle
+    class Fill,Verify,Booking,GenRF,GenSPA,Notify processStyle
+    class Gates,Commission gateStyle
     class Complete,End successStyle
-    class Pending,Monitor warningStyle
+    class Pending warningStyle
 ```
 
 ---
