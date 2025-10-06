@@ -32,8 +32,15 @@ flowchart LR
     Actions --> |2| CancelPath[Cancel<br/>EOI]
     Actions --> |3| HoldPath[Allocate for next Phase<br/>]
     
-    AllocatePath --> Action1[Creates Deal<br/> Generate SalesOffer<br/>Send CIF]
-
+    AllocatePath --> DiscountCheck{Discount<br/>During<br/>Allocation?}
+    
+    DiscountCheck --> |No Discount| Action1[Create Deal<br/>Create Sales Offer<br/>Send CIF]
+    
+    DiscountCheck --> |Discount > 0| DiscountApproval{Authorized<br/>Approval}
+    DiscountApproval --> |Rejected| DiscountCheck
+    DiscountApproval --> |Approved| ApplyDiscount[Apply Discount<br/>on Unit]
+    ApplyDiscount --> Action1
+    
     Action1 --> End1([End])
     CancelPath --> Action2[Fill Cancellation Form<br/>]
     Action2 --> NotifyCancel[Notify All<br/>Finance Refund]
