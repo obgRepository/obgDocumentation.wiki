@@ -5,17 +5,24 @@ This document contains high-level, executive summary flowcharts for management m
 
 ---
 
-## 1. EOI Process - High Level Flow
+## 1. EOI Process - Project Pre Launch Flow
 
 ```mermaid
 flowchart LR
-    Start([Generate<br/>EOI Link]) --> TypeSelect[Select Type:<br/>Direct/Agency]
-    TypeSelect --> Fill[Customer<br/>Fills and Submit EOI]
-    Fill --> NotifyAll[Notify All<br/>Customer+Agency<br/>+PM+OBG Agent]
-    NotifyAll --> Approval{3-Tier Approval<br/>Finance+Operations<br/>+PM if payment < EOI amount}
+    Start([Generate<br/>EOI Link]) --> Options{Select Option}
     
-    Approval --> |Rejected| NotifyReject[Notify All<br/>Rejection]
-    NotifyReject --> End1([End])
+    Options --> |1| Opt1[1. Project Specific]
+    Options --> |2| Opt2[2. Agent Specific]
+    Options --> |3| Opt3[3. Company Level]
+    
+    Opt1 --> TypeSelect[Select Type:<br/>Obg/Ext. Agency]
+    Opt2 --> TypeSelect
+    Opt3 --> TypeSelect
+    
+    TypeSelect --> Fill[FILL Form Submission with Payment details.]
+    Fill --> NotifyAll[Notify All<br/>Customer+Agency<br/>+PM+OBG Agent]
+    Fill --> Approval{3-Tier Approval<br/>• Finance<br/>• Operations<br/>• PM if payment < EOI amount}
+
     
     Approval --> |Approved| ReadyStatus[Status:<br/>Ready for<br/>Allocation]
     
