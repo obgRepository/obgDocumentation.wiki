@@ -8,37 +8,38 @@ This document contains high-level, executive summary flowcharts for management m
 ## 1. EOI Process - High Level Flow
 
 ```mermaid
-flowchart TB
-        direction LR
-        Start([Generate<br/>EOI Link]) --> TypeSelect[Select Type:<br/>Direct/Agency]
-        TypeSelect --> Fill[Customer<br/>Fills EOI]
-        Fill --> Submit[EOI<br/>Submitted]
-        Submit --> NotifyAll[Notify All<br/>Customer+Agency<br/>+PM+OBG Agent]
-        NotifyAll --> Approval{3-Tier Approval<br/>Finance+Operations<br/>+PM if payment short}
-    end
+flowchart LR
+    Start([Generate<br/>EOI Link]) --> TypeSelect[Select Type:<br/>Direct/Agency]
+    TypeSelect --> Fill[Customer<br/>Fills EOI]
+    Fill --> Submit[EOI<br/>Submitted]
+    Submit --> NotifyAll[Notify All<br/>Customer+Agency<br/>+PM+OBG Agent]
+    NotifyAll --> Approval{3-Tier Approval<br/>Finance+Operations<br/>+PM if payment short}
     
-    Approval --> |Rejected| NotifyReject[Notify All - Rejection Reason]
-    NotifyReject --> End1([End: Rejected])
+    Approval --> |Rejected| NotifyReject[Notify All<br/>Rejection]
+    NotifyReject --> End1([End])
     
-    Approval --> |Approved| ReadyStatus[Status: Ready for Allocation]
+    Approval --> |Approved| ReadyStatus[Status:<br/>Ready for<br/>Allocation]
     
-    ReadyStatus --> Actions{Select Action}
+    ReadyStatus --> Actions{Select<br/>Action}
     
-    Actions --> |1. Allocate Unit| Action1[Allocate Unit<br/>Creates Deal + CIF]
-    Actions --> |2. Cancel EOI| Action2[Cancel EOI<br/>Initiate Refund]
-    Actions --> |3. Next Phase| Action3[Hold for Next Phase<br/>Priority Queue]
+    Actions --> |1| AllocatePath[Allocate<br/>Unit Path]
+    Actions --> |2| CancelPath[Cancel<br/>EOI Path]
+    Actions --> |3| HoldPath[Next Phase<br/>Path]
     
+    AllocatePath --> Action1[Allocate Unit<br/>Creates Deal+CIF]
     Action1 --> SOApproval{Sales Offer<br/>Approved?}
-    SOApproval --> |No| WaitSO[Wait for Approval]
+    SOApproval --> |No| WaitSO[Wait]
     WaitSO --> SOApproval
-    SOApproval --> |Yes| SendCIF[Auto-Send CIF Link]
-    SendCIF --> ToCIF([Continue to CIF Process])
+    SOApproval --> |Yes| SendCIF[Auto-Send<br/>CIF Link]
+    SendCIF --> ToCIF([To CIF<br/>Process])
     
-    Action2 --> NotifyCancel[Notify All Stakeholders<br/>Finance for Refund]
-    NotifyCancel --> End2([End: Cancelled])
+    CancelPath --> Action2[Cancel EOI<br/>Initiate Refund]
+    Action2 --> NotifyCancel[Notify All<br/>Finance Refund]
+    NotifyCancel --> End2([End])
     
-    Action3 --> NotifyHold[Notify All Stakeholders<br/>Next Phase Priority]
-    NotifyHold --> End3([End: On Hold])
+    HoldPath --> Action3[Hold for<br/>Next Phase]
+    Action3 --> NotifyHold[Notify All<br/>Next Phase]
+    NotifyHold --> End3([End])
     
     classDef processStyle fill:#87CEEB,stroke:#4682B4,stroke-width:2px
     classDef approvalStyle fill:#FFE5B4,stroke:#FF8C00,stroke-width:3px
@@ -47,7 +48,7 @@ flowchart TB
     classDef notifyStyle fill:#E6E6FA,stroke:#9370DB,stroke-width:2px
     classDef statusStyle fill:#98FB98,stroke:#228B22,stroke-width:3px
     
-    class Fill,Submit,TypeSelect processStyle
+    class Fill,Submit,TypeSelect,AllocatePath,CancelPath,HoldPath processStyle
     class Approval,SOApproval,Actions approvalStyle
     class Action1,Action2,Action3,ToCIF actionStyle
     class NotifyReject,End1,End2,End3 rejectStyle
