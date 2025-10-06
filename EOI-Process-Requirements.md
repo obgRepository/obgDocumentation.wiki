@@ -117,53 +117,69 @@
 ---
 Concised Flow Diagram
 
-# EOI & CIF Process - Management Summary Flowcharts
 
-## Overview
-This document contains high-level, executive summary flowcharts for management meetings. Detailed technical specifications are available in the comprehensive documentation files.
+
+
+# EOI & CIF Process - Management Summary Flowcharts
 
 ---
 
 ## 1. EOI Process - High Level Flow
 
 ```mermaid
-flowchart TD
-    Start([Generate EOI Link]) --> Fill[Customer Fills EOI Form<br/>Type: Direct/Agent/Agency]
+flowchart TB
+    Start([Generate EOI Link]) --> TypeSelect[Select Type:<br/>Direct / Agency]
+    TypeSelect --> Fill[Customer Fills EOI Form]
     
     Fill --> Submit[EOI Submitted]
     
-    Submit --> Approval{3-Tier Approval Process<br/>Finance + Operations + PM*<br/>*if payment short}
+    Submit --> NotifyAll[Notify All Stakeholders<br/>Customer + Agency + PM + OBG Agent]
     
-    Approval --> |Rejected| Notify1[Notify Customer]
-    Notify1 --> End1([End])
+    NotifyAll --> Approval{3-Tier Approval Process<br/>Finance + Operations + PM*<br/>*if payment short}
     
-    Approval --> |Approved| Actions{EOI Approved<br/>Select Action}
+    Approval --> |Rejected| NotifyReject[Notify All Stakeholders<br/>Rejection Reason]
+    NotifyReject --> End1([End: Rejected])
     
-    Actions --> |1| Allocate[Allocate Unit<br/>Creates Deal + CIF]
-    Actions --> |2| Cancel[Cancel EOI<br/>Initiate Refund]
-    Actions --> |3| NextPhase[Hold for Next Phase<br/>Priority Queue]
+    Approval --> |Approved| ReadyStatus[Status: Ready for Allocation]
     
-    Cancel --> Notify2[Notify: Finance, Customer]
-    Notify2 --> End2([End: Cancelled])
+    ReadyStatus --> Actions[Three Available Actions]
     
-    NextPhase --> Notify3[Notify: PM, Sales Team]
-    Notify3 --> End3([End: On Hold])
+    subgraph ActionOptions["USER ACTION OPTIONS"]
+        direction LR
+        Action1[1. Allocate Unit<br/>Creates Deal + CIF]
+        Action2[2. Cancel EOI<br/>Initiate Refund]
+        Action3[3. Hold for Next Phase<br/>Priority Queue]
+    end
     
-    Allocate --> SOApproval{Sales Offer<br/>Approved?}
-    SOApproval --> |No| Wait[Wait for Approval]
-    Wait --> SOApproval
+    Actions --> ActionOptions
+    
+    Action1 --> SOApproval{Sales Offer<br/>Approved?}
+    SOApproval --> |No| WaitSO[Wait for Approval]
+    WaitSO --> SOApproval
     SOApproval --> |Yes| SendCIF[Auto-Send CIF Link]
     SendCIF --> ToCIF([Continue to CIF Process])
+    
+    Action2 --> CancelProcess[Cancel EOI Process]
+    CancelProcess --> NotifyCancel[Notify All Stakeholders<br/>Finance for Refund]
+    NotifyCancel --> End2([End: Cancelled])
+    
+    Action3 --> HoldProcess[Put EOI On Hold]
+    HoldProcess --> NotifyHold[Notify All Stakeholders<br/>Next Phase Priority]
+    NotifyHold --> End3([End: On Hold])
     
     classDef processStyle fill:#87CEEB,stroke:#4682B4,stroke-width:2px
     classDef approvalStyle fill:#FFE5B4,stroke:#FF8C00,stroke-width:3px
     classDef actionStyle fill:#90EE90,stroke:#228B22,stroke-width:2px
     classDef rejectStyle fill:#FFB6C1,stroke:#DC143C,stroke-width:2px
+    classDef notifyStyle fill:#E6E6FA,stroke:#9370DB,stroke-width:2px
+    classDef statusStyle fill:#98FB98,stroke:#228B22,stroke-width:3px
     
-    class Fill,Submit,Allocate,SendCIF processStyle
+    class Fill,Submit,TypeSelect,CancelProcess,HoldProcess processStyle
     class Approval,SOApproval approvalStyle
-    class Actions,ToCIF actionStyle
-    class Cancel,Notify1,Notify2,End1,End2 rejectStyle
+    class Action1,Action2,Action3,Actions,ToCIF actionStyle
+    class NotifyReject,End1,End2,End3 rejectStyle
+    class NotifyAll,NotifyCancel,NotifyHold notifyStyle
+    class ReadyStatus statusStyle
 ```
 
 ---
@@ -442,7 +458,7 @@ flowchart LR
 - 📊 Total EOIs (Pending / Approved / Rejected)
 - 🏗️ Units Allocated vs Available
 - 💼 Active Deals by Stage
-- ⏱️ Show details for each stage whether its done or pending
+- ⏱️ Average Time per Stage
 
 ### Financial Metrics
 - 💰 Total Booking Value
@@ -463,6 +479,8 @@ flowchart LR
 - 😊 Customer Satisfaction Score
 
 ---
+
+
 
 
 @Author - Ankit Garg
