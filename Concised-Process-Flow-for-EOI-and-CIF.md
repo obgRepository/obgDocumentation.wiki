@@ -16,9 +16,9 @@ flowchart LR
     Start --> |3| Opt3[3. Company Level]
   
     
-    Opt1 --> Fill[Fill Form and submit with Payment details.]
-    Opt2
-    Opt3
+    Opt1 --> Fill[Fill Form and submit with Payment details]
+    Opt2 --> Fill[Fill Form and submit with Payment details]
+    Opt3 --> Fill[Fill Form and submit with Payment details]
 
     Fill --> NotifyAll[Notify All<br/>Customer+Agency<br/>+PM+OBG Agent]
     Fill --> Approval{3-Tier Approval<br/>• Finance<br/>• Operations<br/>• PM if payment < EOI amount}
