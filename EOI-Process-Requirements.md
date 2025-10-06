@@ -171,51 +171,61 @@ flowchart TD
 ## 2. CIF & Booking Process - High Level Flow
 
 ```mermaid
-flowchart LR
+flowchart TB
     Start([CIF Link Sent]) --> Track1[Status: CIF Link Sent]
-    Track1 --> Fill[Customer<br/>Fills CIF]
+    Track1 --> Fill[Customer Fills CIF]
     Fill --> Track2[Status: CIF Received]
     
-    Track2 --> Verify[Operations<br/>Verifies]
-    Verify --> Booking[Create<br/>Booking]
+    Track2 --> Verify[Operations Verifies<br/>Payment + Details]
+    Verify --> Booking[Create Booking]
     
-    Booking --> Gates{Gate Check<br/>☑ Booking Fees<br/>☑ AML Approved}
-    Gates --> |Not Ready| Wait[Wait]
+    Booking --> Gates{Gate Check<br/>☑ Booking Fees - Finance<br/>☑ AML Approved - Compliance}
+    Gates --> |Not Ready| Wait[Wait for Clearance]
     Wait --> Gates
     
-    Gates --> |Ready| GenRF[Generate<br/>RF]
+    Gates --> |Both Checked| RFFlow[RF Document Flow]
     
-    GenRF --> Track3[Status:<br/>RF→Customer<br/>Sent]
-    Track3 --> Track4[Status:<br/>RF→Customer<br/>Received]
-    Track4 --> Track5[Status:<br/>RF→Developer<br/>Sent]
-    Track5 --> Track6[Status:<br/>RF→Developer<br/>Received]
+    subgraph RF["RF WORKFLOW"]
+        direction LR
+        RF1[RF→Customer<br/>Sent] --> RF2[RF→Customer<br/>Received]
+        RF2 --> RF3[RF→Developer<br/>Sent]
+        RF3 --> RF4[RF→Developer<br/>Received]
+    end
     
-    Track6 --> Notify[Notify:<br/>PM & Team]
-    Notify --> GenSPA[Generate<br/>SPA]
+    RFFlow --> RF
+    RF --> Notify[Notify: PM & Ops Team<br/>Slack + Push + Email]
     
-    GenSPA --> Track7[Status:<br/>SPA→Customer<br/>Sent]
-    Track7 --> Track8[Status:<br/>SPA→Customer<br/>Received]
-    Track8 --> Track9[Status:<br/>SPA→Developer<br/>Sent]
-    Track9 --> Track10[Status:<br/>SPA→Developer<br/>Received]
+    Notify --> SPAFlow[SPA Document Flow]
     
-    Track10 --> Commission{Commission<br/>Paid?}
-    Commission --> |Yes| Complete[✓ Complete]
-    Commission --> |No| Pending[⚠ Pending]
+    subgraph SPA["SPA WORKFLOW"]
+        direction LR
+        SPA1[SPA→Customer<br/>Sent] --> SPA2[SPA→Customer<br/>Received]
+        SPA2 --> SPA3[SPA→Developer<br/>Sent]
+        SPA3 --> SPA4[SPA→Developer<br/>Received]
+    end
+    
+    SPAFlow --> SPA
+    SPA --> Commission{Commission<br/>Paid?}
+    
+    Commission --> |Yes| Complete[✓ Commission Paid<br/>Deal Complete]
+    Commission --> |No| Pending[⚠ Commission Pending<br/>Awaiting Payment]
     
     Complete --> End([End])
-    Pending -.-> Commission
+    Pending -.Monitor.-> Commission
     
     classDef trackStyle fill:#E6E6FA,stroke:#9370DB,stroke-width:2px
     classDef processStyle fill:#87CEEB,stroke:#4682B4,stroke-width:2px
     classDef gateStyle fill:#FFD700,stroke:#FF8C00,stroke-width:3px
     classDef successStyle fill:#90EE90,stroke:#228B22,stroke-width:2px
     classDef warningStyle fill:#FFE5B4,stroke:#FF8C00,stroke-width:2px
+    classDef subgraphStyle fill:#F5F5F5,stroke:#999,stroke-width:2px
     
-    class Track1,Track2,Track3,Track4,Track5,Track6,Track7,Track8,Track9,Track10 trackStyle
-    class Fill,Verify,Booking,GenRF,GenSPA,Notify processStyle
+    class Track1,Track2 trackStyle
+    class Fill,Verify,Booking,Notify,RFFlow,SPAFlow processStyle
     class Gates,Commission gateStyle
     class Complete,End successStyle
     class Pending warningStyle
+    class RF1,RF2,RF3,RF4,SPA1,SPA2,SPA3,SPA4 trackStyle
 ```
 
 ---
@@ -223,62 +233,53 @@ flowchart LR
 ## 3. Combined EOI to SPA Complete - Executive Summary
 
 ```mermaid
-flowchart TD
+flowchart TB
     subgraph EOI["EOI PHASE"]
-        E1[Generate EOI Link]
-        E2[Customer Fills EOI]
-        E3[3-Tier Approval]
-        E4[EOI Approved]
-        E5[Allocate Unit]
-        
-        E1 --> E2 --> E3 --> E4 --> E5
+        direction LR
+        E1[Generate Link] --> E2[Customer Fills EOI]
+        E2 --> E3[3-Tier Approval<br/>Finance + Operations + PM]
+        E3 --> E4[Allocate Unit]
     end
     
     subgraph CIF["CIF PHASE"]
-        C1[CIF Link Sent]
-        C2[CIF Received]
-        C3[Operations Verifies]
-        C4{Extra Discount?}
-        C5[Manager Approval<br/>Adjusted in Commission]
-        
-        C1 --> C2 --> C3 --> C4
-        C4 --> |Yes| C5 --> C3
-        C4 --> |No| C6[Create Booking]
+        direction LR
+        C1[CIF Link Sent] --> C2[CIF Received]
+        C2 --> C3[Operations Verifies]
+        C3 --> C4[Create Booking]
     end
     
     subgraph Booking["BOOKING PHASE"]
-        B1{Gate: Booking Fees ✓<br/>AML Approved ✓}
-        B2[Generate Documents]
-        
-        C6 --> B1 --> B2
+        direction LR
+        B1{Gate Check<br/>☑ Booking Fees<br/>☑ AML Approved} --> B2[Generate RF & SPA]
     end
     
-    subgraph Documents["DOCUMENT PHASE - Status Tracking"]
-        D1[RF → Customer → Developer]
-        D2[RF Status Tracked]
-        D3[SPA → Customer → Developer]
-        D4[SPA Status Tracked]
-        D5{Commission Paid?}
-        D6[✓ Complete]
-        D7[⚠ Pending Payment]
+    subgraph Documents["DOCUMENT PHASE"]
+        direction TB
+        D1[RF Workflow<br/>Customer → Developer]
+        D2[Notify: PM & Team]
+        D3[SPA Workflow<br/>Customer → Developer]
+        D4{Commission Paid?}
+        D5[✓ Complete]
+        D6[⚠ Pending]
         
-        B2 --> D1 --> D2 --> D3 --> D4 --> D5
-        D5 --> |Yes| D6
-        D5 --> |No| D7
-        D7 -.-> D5
+        D1 --> D2 --> D3 --> D4
+        D4 --> |Yes| D5
+        D4 --> |No| D6
     end
     
-    E5 --> C1
+    EOI --> CIF
+    CIF --> Booking
+    Booking --> Documents
     
     classDef eoiStyle fill:#E6F3FF,stroke:#0070D2,stroke-width:3px
     classDef cifStyle fill:#FFF4E6,stroke:#FF8C00,stroke-width:3px
     classDef bookingStyle fill:#E6FFE6,stroke:#228B22,stroke-width:3px
     classDef docStyle fill:#FFE6F0,stroke:#C71585,stroke-width:3px
     
-    class E1,E2,E3,E4,E5 eoiStyle
-    class C1,C2,C3,C4,C5,C6 cifStyle
+    class E1,E2,E3,E4 eoiStyle
+    class C1,C2,C3,C4 cifStyle
     class B1,B2 bookingStyle
-    class D1,D2,D3,D4,D5,D6,D7 docStyle
+    class D1,D2,D3,D4,D5,D6 docStyle
 ```
 
 ---
@@ -441,7 +442,7 @@ flowchart LR
 - 📊 Total EOIs (Pending / Approved / Rejected)
 - 🏗️ Units Allocated vs Available
 - 💼 Active Deals by Stage
-- ⏱️ Average Time per Stage
+- ⏱️ Show details for each stage whether its done or pending
 
 ### Financial Metrics
 - 💰 Total Booking Value
@@ -462,10 +463,6 @@ flowchart LR
 - 😊 Customer Satisfaction Score
 
 ---
-
-
-
-
 
 
 @Author - Ankit Garg
