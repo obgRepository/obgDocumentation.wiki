@@ -16,9 +16,9 @@ flowchart LR
     Start --> |3| Opt3[3. Company Level]
   
     
-    Opt1 --> Fill[Fill Form and submit with Payment details]
-    Opt2 --> Fill[Fill Form and submit with Payment details]
-    Opt3 --> Fill[Fill Form and submit with Payment details]
+    Opt1 --> Fill[Fill Form and submit with Payment details.]
+    Opt2 --> Fill[Fill Form and submit with Payment details.]
+    Opt3 --> Fill[Fill Form and submit with Payment details.]
 
     Fill --> NotifyAll[Notify All<br/>Customer+Agency<br/>+PM+OBG Agent]
     Fill --> Approval{3-Tier Approval<br/>• Finance<br/>• Operations<br/>• PM if payment < EOI amount}
@@ -28,18 +28,14 @@ flowchart LR
     
     ReadyStatus --> Actions{Select<br/>Action}
     
-    Actions --> |1| AllocatePath[Allocate<br/>Unit Path]
-    Actions --> |2| CancelPath[Cancel<br/>EOI Path]
-    Actions --> |3| HoldPath[Next Phase<br/>Path]
+    Actions --> |1| AllocatePath[Allocate<br/>Unit]
+    Actions --> |2| CancelPath[Cancel<br/>EOI]
+    Actions --> |3| HoldPath[Allocate for next Phase<br/>]
     
-    AllocatePath --> Action1[Allocate Unit<br/>Creates Deal+CIF]
-    Action1 --> SOApproval{Sales Offer<br/>Approved?}
-    SOApproval --> |No| WaitSO[Wait]
-    WaitSO --> SOApproval
-    SOApproval --> |Yes| SendCIF[Auto-Send<br/>CIF Link]
-    SendCIF --> ToCIF([To CIF<br/>Process])
-    
-    CancelPath --> Action2[Cancel EOI<br/>Initiate Refund]
+    AllocatePath --> Action1[Creates Deal<br/> Generate SalesOffer<br/>Send CIF]
+
+    Action1 --> End1([End])
+    CancelPath --> Action2[Fill Cancellation Form<br/>]
     Action2 --> NotifyCancel[Notify All<br/>Finance Refund]
     NotifyCancel --> End2([End])
     
