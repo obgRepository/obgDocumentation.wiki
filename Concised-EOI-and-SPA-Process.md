@@ -11,16 +11,12 @@ This document contains high-level, executive summary flowcharts for management m
 flowchart LR
     Start([Generate<br/>EOI Link])
     
-    Start --> |1| Opt1[1. Project Specific]
-    Start --> |2| Opt2[2. Agent Specific]
-    Start --> |3| Opt3[3. Company Level]
-  
+    Start --> |1| Opt1[1. Project Specific<br/>2. Agent Specific<br/>3. Company Level]
+ 
     
     Opt1 --> Fill[Fill Form and submit with Payment details.]
-    Opt2 --> Fill[Fill Form and submit with Payment details.]
-    Opt3 --> Fill[Fill Form and submit with Payment details.]
-
-    Fill --> NotifyAll[Notify All<br/>Customer+Agency<br/>+PM+OBG Agent]
+   
+    Fill --> NotifyAll[Notify All<br/>1. Customer<br/>2. Ext Agency<br/>3. Project Manager<br/>4. OBG Agent]
     Fill --> Approval{3-Tier Approval<br/>✓ Finance<br/>✓ Operations<br/>✓ PM if payment < EOI amount}
 
     
