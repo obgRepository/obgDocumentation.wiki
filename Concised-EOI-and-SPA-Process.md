@@ -18,6 +18,8 @@ flowchart LR
     Opt1 --> Fill[<b>Fill Form and submit<br/>with Payment details</b>]
    
     Fill --> NotifyAll[<b>Notify All</b><br/>1. Customer<br/>2. Ext Agency<br/>3. Project Manager<br/>4. OBG Agent]
+    NotifyAll --> ReadyStatus1[<b>Users:<br/>should see <br/>detail EOI report</b>]
+
     Fill --> Approval{<b>3-Tier Approval</b><br/>✓ Finance<br/>✓ Operations<br/>✓ PM if payment < EOI amount}
 
     
@@ -75,32 +77,54 @@ flowchart LR
 
 ``` 
 ```
-## 2. CIF & Booking Process - High Level Flow
+## 2. CIF to RF Process Flow
 
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px'}}}%%
 flowchart LR
-    Start([CIF Link<br/>Sent]) --> Fill[Customer<br/>Fills CIF]
+    Start([CIF Link Sent<br/> with Pre Populated info]) --> Fill[Customer<br/>Fills CIF]
     Fill --> NotifyAll[Notify All<br/>1. Customer<br/>2. Ext Agency<br/>3. Project Manager<br/>4. OBG Agent]
-    NotifyAll --> Verify[Operations<br/>Verifies]
-    Verify --> Booking[Create<br/>Booking]
+    NotifyAll --> Gate{✓ Operations Verifies details <br/>✓ Compliance AML Check <br/>✓ Finance Verifies Payment}
+    Gate --> Booking[Create<br/>Booking]
+   
+    Booking --> RF1[RF Sent to → Customer<br/>Agent<br/>Ext Agency<br/>]
+    RF1 --> RF2[RF Sent to → Developer]
     
-    Booking --> Gates{Gate Check<br/>☑ Booking Fees<br/>☑ AML Approved}
-    Gates --> |Not Ready| Wait[Wait]
-    Wait --> Gates
-    
-    Gates --> |Ready| RFStart[RF Process]
-    
-    RFStart --> RF1[RF→Customer<br/>Sent]
-    RF1 --> RF2[RF→Customer<br/>Received]
-    RF2 --> RF3[RF→Developer<br/>Sent]
-    RF3 --> RF4[RF→Developer<br/>Received]
-    
-    RF4 --> Notify[Notify:<br/>PM & Ops]
+    RF1 --> Notify[Notify:<br/> PM & Operations]
+    RF2 --> Notify[Notify:<br/> PM & Operations]
     
     Notify --> SPAStart[SPA Process]
+ 
     
-    SPAStart --> SPA1[SPA→Customer<br/>Sent]
+    classDef trackStyle fill:#E6E6FA,stroke:#9370DB,stroke-width:2px
+    classDef processStyle fill:#87CEEB,stroke:#4682B4,stroke-width:2px
+    classDef gateStyle fill:#FFD700,stroke:#FF8C00,stroke-width:3px
+    classDef successStyle fill:#90EE90,stroke:#228B22,stroke-width:2px
+    classDef warningStyle fill:#FFE5B4,stroke:#FF8C00,stroke-width:2px
+    classDef notifyStyle fill:#E6E6FA,stroke:#9370DB,stroke-width:2px
+    
+    class RF1,RF2,RF3,RF4,SPA1,SPA2,SPA3,SPA4 trackStyle
+    class Fill,Verify,Booking,Notify,RFStart,SPAStart,Wait processStyle
+    class Gates,Commission gateStyle
+    class Complete,End successStyle
+    class Pending warningStyle
+    class NotifyAll notifyStyle
+```
+
+
+```
+```
+---
+
+## 2. SPA Process Flow
+
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px'}}}%%
+flowchart LR
+    Start([SPA Process]) --> SPA1[SPA Sent to <br/>Customer<br/>]
+    SPA1 --> Notify[Notify:<br/> PM & Operations]
+    
+    
     SPA1 --> SPA2[SPA→Customer<br/>Received]
     SPA2 --> SPA3[SPA→Developer<br/>Sent]
     SPA3 --> SPA4[SPA→Developer<br/>Received]
