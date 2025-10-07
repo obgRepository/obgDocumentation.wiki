@@ -21,7 +21,7 @@ flowchart LR
     Opt3 --> Fill[Fill Form and submit with Payment details.]
 
     Fill --> NotifyAll[Notify All<br/>Customer+Agency<br/>+PM+OBG Agent]
-    Fill --> Approval{3-Tier Approval<br/>• Finance<br/>• Operations<br/>• PM if payment < EOI amount}
+    Fill --> Approval{3-Tier Approval<br/>✓ Finance<br/>✓ Operations<br/>✓ PM if payment < EOI amount}
 
     
     Approval --> |Approved| ReadyStatus[Status:<br/>Ready for<br/>Allocation]
