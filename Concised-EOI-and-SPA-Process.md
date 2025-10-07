@@ -1,4 +1,4 @@
-# EOI & CIF Process - Management Summary Flowcharts
+# EOI , RF and SPA Process - Flowcharts
 
 ## Overview
 This document contains high-level, executive summary flowcharts for management meetings. Detailed technical specifications are available in the comprehensive documentation files.
