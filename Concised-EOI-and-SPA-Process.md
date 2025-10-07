@@ -87,7 +87,7 @@ flowchart LR
     NotifyAll --> Gate{✓ Operations Verifies details <br/>✓ Compliance AML Check <br/>✓ Finance Verifies Payment}
     Gate --> Booking[Create<br/>Booking]
    
-    Booking --> RF1[RF Sent to → Customer<br/>Agent<br/>Ext Agency<br/>]
+    Booking --> RF1[RF Sent to → Customer<br/>copy to Agent<br/>Ext Agency<br/>]
     RF1 --> RF2[RF Sent to → Developer]
     
     RF1 --> Notify[Notify:<br/> PM & Operations]
@@ -121,17 +121,16 @@ flowchart LR
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px'}}}%%
 flowchart LR
-    Start([SPA Process]) --> SPA1[SPA Sent to <br/>Customer<br/>]
+    Start([SPA Process]) --> SPA1[SPA Sent to <br/>Customer & <br/>Received]
     SPA1 --> Notify[Notify:<br/> PM & Operations]
     
+
+    SPA1 --> SPA3[SPA Sent to →Developer & <br/> Received]
+    SPA3 --> Notify[Notify:<br/> PM & Operations]
+
+    SPA3 --> Commission{Commission<br/>Paid?}
     
-    SPA1 --> SPA2[SPA→Customer<br/>Received]
-    SPA2 --> SPA3[SPA→Developer<br/>Sent]
-    SPA3 --> SPA4[SPA→Developer<br/>Received]
-    
-    SPA4 --> Commission{Commission<br/>Paid?}
-    
-    Commission --> |Yes| Complete[✓ Complete]
+    Commission --> |Yes| Complete[✓ Update Booking]
     Commission --> |No| Pending[⚠ Pending]
     
     Complete --> End([End])
