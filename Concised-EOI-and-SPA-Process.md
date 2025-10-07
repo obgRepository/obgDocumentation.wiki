@@ -8,68 +8,82 @@ This document contains high-level, executive summary flowcharts for management m
 ## 1. EOI Process - Project Pre Launch Flow
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px'}}}%%
 flowchart LR
-    Start([Generate<br/>EOI Link])
+    Start([<b>Generate<br/>EOI Link</b>])
     
-    Start --> |1| Opt1[1. Project Specific<br/>2. Agent Specific<br/>3. Company Level]
+    Start --> |1| Opt1[<b>1. Project Specific<br/>2. Agent Specific<br/>3. Company Level</b>]
  
     
-    Opt1 --> Fill[Fill Form and submit with Payment details.]
+    Opt1 --> Fill[<b>Fill Form and submit<br/>with Payment details</b>]
    
-    Fill --> NotifyAll[Notify All<br/>1. Customer<br/>2. Ext Agency<br/>3. Project Manager<br/>4. OBG Agent]
-    Fill --> Approval{3-Tier Approval<br/>✓ Finance<br/>✓ Operations<br/>✓ PM if payment < EOI amount}
+    Fill --> NotifyAll[<b>Notify All</b><br/>1. Customer<br/>2. Ext Agency<br/>3. Project Manager<br/>4. OBG Agent]
+    Fill --> Approval{<b>3-Tier Approval</b><br/>✓ Finance<br/>✓ Operations<br/>✓ PM if payment < EOI amount}
 
     
-    Approval --> |Approved| ReadyStatus[Status:<br/>Ready for<br/>Allocation]
+    Approval --> |Approved| ReadyStatus[<b>Status:<br/>Ready for<br/>Allocation</b>]
     
-    ReadyStatus --> Actions{Select<br/>Action}
+    ReadyStatus --> Actions{<b>Select<br/>Action</b>}
     
-    Actions --> |1| AllocatePath[Allocate<br/>Unit]
-    Actions --> |2| CancelPath[Cancel<br/>EOI]
-    Actions --> |3| HoldPath[Allocate for next Phase<br/>]
+    Actions --> |1| AllocatePath[<b>Allocate<br/>Unit</b>]
+    Actions --> |2| CancelPath[<b>Cancel<br/>EOI</b>]
+    Actions --> |3| HoldPath[<b>Allocate for<br/>Next Phase</b>]
     
-    AllocatePath --> DiscountCheck{Discount<br/>During<br/>Allocation?}
+    AllocatePath --> DiscountCheck{<b>Discount<br/>During<br/>Allocation?</b>}
     
-    DiscountCheck --> |No Discount| Action1[Create Deal<br/>Create Sales Offer<br/>Send CIF]
+    DiscountCheck --> |No Discount| Action1[<b>Create Deal<br/>Create Sales Offer<br/>Send CIF</b>]
     
-    DiscountCheck --> |Discount > 0| DiscountApproval{Authorized<br/>Approval}
+    DiscountCheck --> |Discount > 0| DiscountApproval{<b>Authorized<br/>Approval</b>}
     DiscountApproval --> |Rejected| DiscountCheck
-    DiscountApproval --> |Approved| ApplyDiscount[Apply Discount<br/>on Unit]
+    DiscountApproval --> |Approved| ApplyDiscount[<b>Apply Discount<br/>on Unit</b>]
     ApplyDiscount --> Action1
     
-    Action1 --> End1([End])
-    CancelPath --> Action2[Fill Cancellation Form<br/>]
-    Action2 --> NotifyCancel[Notify All<br/>Finance Refund]
-    NotifyCancel --> End2([End])
+    Action1 --> End1([<b>End</b>])
+    CancelPath --> Action2[<b>Fill Cancellation<br/>Form</b>]
+    Action2 --> NotifyCancel[<b>Notify All<br/>Finance Refund</b>]
+    NotifyCancel --> End2([<b>End</b>])
     
-    HoldPath --> Action3[Hold for<br/>Next Phase]
-    Action3 --> NotifyHold[Notify All<br/>Next Phase]
-    NotifyHold --> End3([End])
+    HoldPath --> Action3[<b>Hold for<br/>Next Phase</b>]
+    Action3 --> NotifyHold[<b>Notify All<br/>Next Phase</b>]
+    NotifyHold --> End3([<b>End</b>])
     
-    classDef processStyle fill:#87CEEB,stroke:#4682B4,stroke-width:2px
+    classDef processStyle fill:#87CEEB,stroke:#4682B4,stroke-width:3px
     classDef approvalStyle fill:#FFE5B4,stroke:#FF8C00,stroke-width:3px
-    classDef actionStyle fill:#90EE90,stroke:#228B22,stroke-width:2px
-    classDef rejectStyle fill:#FFB6C1,stroke:#DC143C,stroke-width:2px
-    classDef notifyStyle fill:#E6E6FA,stroke:#9370DB,stroke-width:2px
+    classDef actionStyle fill:#90EE90,stroke:#228B22,stroke-width:3px
+    classDef rejectStyle fill:#FFB6C1,stroke:#DC143C,stroke-width:3px
+    classDef notifyStyle fill:#E6E6FA,stroke:#9370DB,stroke-width:3px
     classDef statusStyle fill:#98FB98,stroke:#228B22,stroke-width:3px
     
-    class Fill,Submit,TypeSelect,AllocatePath,CancelPath,HoldPath processStyle
-    class Approval,SOApproval,Actions approvalStyle
-    class Action1,Action2,Action3,ToCIF actionStyle
-    class NotifyReject,End1,End2,End3 rejectStyle
+    class Fill,Opt1,AllocatePath,CancelPath,HoldPath,Action2,Action3,ApplyDiscount processStyle
+    class Approval,Actions,DiscountCheck,DiscountApproval approvalStyle
+    class Action1,ReadyStatus actionStyle
+    class End1,End2,End3 rejectStyle
     class NotifyAll,NotifyCancel,NotifyHold notifyStyle
-    class ReadyStatus statusStyle
 ```
 
 ---
 
+### 📊 Flowchart Legend
+
+| Shape | Meaning | Example |
+|-------|---------|---------|
+| 🔵 **Rounded Rectangle** `([text])` | **Start/End Point** | Start of process or final endpoint |
+| 🟦 **Rectangle** `[text]` | **Process/Action** | A step or action to be performed |
+| 🔶 **Diamond** `{text}` | **Decision Point** | A question requiring Yes/No or multiple choices |
+| ➡️ **Arrow** `-->` | **Flow Direction** | Shows the sequence and direction of the process |
+| 🏷️ **Arrow Label** `|text|` | **Condition/Choice** | Describes the condition or option being selected |
+
+``` 
+```
 ## 2. CIF & Booking Process - High Level Flow
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px'}}}%%
 flowchart LR
     Start([CIF Link<br/>Sent]) --> Fill[Customer<br/>Fills CIF]
-     Fill --> NotifyAll[Notify All<br/>Customer+Agency<br/>+PM+OBG Agent]
-    NotifyAll --> Verify[Operations<br/>Verifies and Create Booking]
+    Fill --> NotifyAll[Notify All<br/>1. Customer<br/>2. Ext Agency<br/>3. Project Manager<br/>4. OBG Agent]
+    NotifyAll --> Verify[Operations<br/>Verifies]
+    Verify --> Booking[Create<br/>Booking]
     
     Booking --> Gates{Gate Check<br/>☑ Booking Fees<br/>☑ AML Approved}
     Gates --> |Not Ready| Wait[Wait]
@@ -104,68 +118,19 @@ flowchart LR
     classDef gateStyle fill:#FFD700,stroke:#FF8C00,stroke-width:3px
     classDef successStyle fill:#90EE90,stroke:#228B22,stroke-width:2px
     classDef warningStyle fill:#FFE5B4,stroke:#FF8C00,stroke-width:2px
+    classDef notifyStyle fill:#E6E6FA,stroke:#9370DB,stroke-width:2px
     
-    class Track1,RF1,RF2,RF3,RF4,SPA1,SPA2,SPA3,SPA4 trackStyle
-    class Fill,Verify,Booking,Notify,RFStart,SPAStart processStyle
+    class RF1,RF2,RF3,RF4,SPA1,SPA2,SPA3,SPA4 trackStyle
+    class Fill,Verify,Booking,Notify,RFStart,SPAStart,Wait processStyle
     class Gates,Commission gateStyle
     class Complete,End successStyle
     class Pending warningStyle
+    class NotifyAll notifyStyle
 ```
 
----
 
-## 3. Combined EOI to SPA Complete - Executive Summary
-
-```mermaid
-flowchart TB
-    subgraph EOI["EOI PHASE"]
-        direction LR
-        E1[Generate Link] --> E2[Customer Fills EOI]
-        E2 --> E3[3-Tier Approval<br/>Finance + Operations + PM]
-        E3 --> E4[Allocate Unit]
-    end
-    
-    subgraph CIF["CIF PHASE"]
-        direction LR
-        C1[CIF Link Sent] --> C2[CIF Received]
-        C2 --> C3[Operations Verifies]
-        C3 --> C4[Create Booking]
-    end
-    
-    subgraph Booking["BOOKING PHASE"]
-        direction LR
-        B1{Gate Check<br/>☑ Booking Fees<br/>☑ AML Approved} --> B2[Generate RF & SPA]
-    end
-    
-    subgraph Documents["DOCUMENT PHASE"]
-        direction TB
-        D1[RF Workflow<br/>Customer → Developer]
-        D2[Notify: PM & Team]
-        D3[SPA Workflow<br/>Customer → Developer]
-        D4{Commission Paid?}
-        D5[✓ Complete]
-        D6[⚠ Pending]
-        
-        D1 --> D2 --> D3 --> D4
-        D4 --> |Yes| D5
-        D4 --> |No| D6
-    end
-    
-    EOI --> CIF
-    CIF --> Booking
-    Booking --> Documents
-    
-    classDef eoiStyle fill:#E6F3FF,stroke:#0070D2,stroke-width:3px
-    classDef cifStyle fill:#FFF4E6,stroke:#FF8C00,stroke-width:3px
-    classDef bookingStyle fill:#E6FFE6,stroke:#228B22,stroke-width:3px
-    classDef docStyle fill:#FFE6F0,stroke:#C71585,stroke-width:3px
-    
-    class E1,E2,E3,E4 eoiStyle
-    class C1,C2,C3,C4 cifStyle
-    class B1,B2 bookingStyle
-    class D1,D2,D3,D4,D5,D6 docStyle
 ```
-
+```
 ---
 
 ## Key Process Points for Management
@@ -347,4 +312,5 @@ flowchart LR
 - 😊 Customer Satisfaction Score
 
 ---
+
 
