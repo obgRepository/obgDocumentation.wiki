@@ -41,7 +41,7 @@ flowchart LR
     
     Action1 --> End1([<b>End</b>])
     CancelPath --> Action2[<b>Fill Cancellation<br/>Form</b>]
-    Action2 --> NotifyCancel[<b>Notify All<br/>Finance Refund</b>]
+    Action2 --> NotifyCancel[<b>Notify All</b>]
     NotifyCancel --> End2([<b>End</b>])
     
     HoldPath --> Action3[<b>Hold for<br/>Next Phase</b>]
