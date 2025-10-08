@@ -26,6 +26,12 @@ flowchart LR
     
     ReadyStatus --> Actions{<b>Select<br/>Action</b>}
     
+    %% AML Notification Block (Side Reference)
+    AMLNotifyBlock[<b>📧 AML Notification</b><br/>Automatic Email to AML<br/>with buyer details to<br/>initiate Screening]
+    
+    %% AML Notification Connection (Dotted line to show it's a side process)
+    ReadyStatus -.-> AMLNotifyBlock
+    
     Actions --> |1| AllocatePath[<b>Allocate<br/>Unit</b>]
     Actions --> |2| CancelPath[<b>Cancel<br/>EOI</b>]
     Actions --> |3| HoldPath[<b>Allocate for<br/>Next Phase</b>]
@@ -35,31 +41,39 @@ flowchart LR
     DiscountCheck --> |No Discount| Action1[<b>Create Deal<br/>Create Sales Offer<br/>Send CIF</b>]
     
     DiscountCheck --> |Discount > 0| DiscountApproval{<b>Authorized<br/>Approval</b>}
-    DiscountApproval --> |Rejected| DiscountCheck
+    DiscountApproval --> |Rejected| RejectionOptions[<b>⚠️ Discount Rejected</b><br/>• No Deal<br/>• Discount Negotiation<br/>• Deal Accepted without Discount]
     DiscountApproval --> |Approved| ApplyDiscount[<b>Apply Discount<br/>on Unit</b>]
     ApplyDiscount --> Action1
     
     Action1 --> End1([<b>End</b>])
     CancelPath --> Action2[<b>Fill Cancellation<br/>Form</b>]
-    Action2 --> NotifyCancel[<b>Notify All</b>]
-    NotifyCancel --> End2([<b>End</b>])
+    Action2 --> InitiateRefund[<b>Initiate<br/>Refund</b>]
+    InitiateRefund --> End2([<b>End</b>])
     
     HoldPath --> Action3[<b>Hold for<br/>Next Phase</b>]
-    Action3 --> NotifyHold[<b>Notify All<br/>Next Phase</b>]
-    NotifyHold --> End3([<b>End</b>])
+    
+    %% Notification Block (Side Reference)
+    NotifyBlock[<b>📧 Notify All</b><br/>• Customer<br/>• Ext Agency<br/>• Project Manager<br/>• OBG Agent]
+    
+    %% Notification Connections (Dotted lines to show it's a side process)
+    Action2 -.-> NotifyBlock
+    Action3 -.-> NotifyBlock
+  
     
     classDef processStyle fill:#87CEEB,stroke:#4682B4,stroke-width:3px
     classDef approvalStyle fill:#FFE5B4,stroke:#FF8C00,stroke-width:3px
     classDef actionStyle fill:#90EE90,stroke:#228B22,stroke-width:3px
     classDef rejectStyle fill:#FFB6C1,stroke:#DC143C,stroke-width:3px
-    classDef notifyStyle fill:#E6E6FA,stroke:#9370DB,stroke-width:3px
+    classDef notifyStyle fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,stroke-dasharray: 5 5
     classDef statusStyle fill:#98FB98,stroke:#228B22,stroke-width:3px
+    classDef optionsStyle fill:#FFF8DC,stroke:#DAA520,stroke-width:3px
     
-    class Fill,Opt1,AllocatePath,CancelPath,HoldPath,Action2,Action3,ApplyDiscount processStyle
+    class Fill,Opt1,AllocatePath,CancelPath,HoldPath,Action2,Action3,ApplyDiscount,InitiateRefund processStyle
     class Approval,Actions,DiscountCheck,DiscountApproval approvalStyle
     class Action1,ReadyStatus actionStyle
     class End1,End2,End3 rejectStyle
-    class NotifyAll,NotifyCancel,NotifyHold notifyStyle
+    class NotifyBlock,AMLNotifyBlock,NotifyAll notifyStyle
+    class RejectionOptions optionsStyle
 ```
 
 <div align="right">
