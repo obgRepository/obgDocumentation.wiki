@@ -40,14 +40,14 @@ flowchart LR
     
     DiscountCheck --> |No Discount| Action1[<b>Create Deal<br/>Create Sales Offer<br/>Send CIF</b>]
     
-    DiscountCheck --> |Discount > 0| DiscountApproval{<b>Authorized<br/>Approval</b>}
+    DiscountCheck --> |Discount > 0| DiscountApproval{<b>Authorized<br/>Approval ℹ️</b>}
     DiscountApproval --> |Rejected| RejectionOptions[<b>⚠️ Discount Rejected</b><br/>• No Deal<br/>• Discount Negotiation<br/>• Deal Accepted without Discount]
     DiscountApproval --> |Approved| ApplyDiscount[<b>Apply Discount<br/>on Unit</b>]
     ApplyDiscount --> Action1
     
     Action1 --> End1([<b>End</b>])
     CancelPath --> Action2[<b>Fill Cancellation<br/>Form</b>]
-    Action2 --> InitiateRefund[<b>Finance Initiate<br/>Refund</b>]
+    Action2 --> InitiateRefund[<b>Finance to Initiate<br/>Refund</b>]
     InitiateRefund --> End2([<b>End</b>])
     
     HoldPath --> Action3[<b>Hold for<br/>Next Phase</b>]
@@ -95,17 +95,18 @@ flowchart LR
 
 ### 📋 **Department Sign-Off & Approval**
 
-<table style="width: 100%; display: inline-table; min-width: 1200px; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
+<table style="width: 100%; display: inline-table; min-width: 1400px; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
 <tr style="background-color: #f0f0f0;">
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">👔 **COO**</th>
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">🏗️ **Project Lead**</th>
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">⚙️ **Operations**</th>
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">💰 **Finance**</th>
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">🔍 **AML**</th>
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">📋 **Ownership & Execution**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">👨‍💼 **General Manager**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">👔 **COO**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">🏗️ **Project Manager**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">⚙️ **Operations**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">💰 **Finance**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">🔍 **AML**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">📋 **Ownership & Execution**</th>
 </tr>
 <tr style="height: 150px;">
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -113,7 +114,7 @@ flowchart LR
 <strong>Signature:</strong><br/>
 <div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
 </td>
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -121,7 +122,7 @@ flowchart LR
 <strong>Signature:</strong><br/>
 <div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
 </td>
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -129,7 +130,7 @@ flowchart LR
 <strong>Signature:</strong><br/>
 <div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
 </td>
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -137,7 +138,7 @@ flowchart LR
 <strong>Signature:</strong><br/>
 <div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
 </td>
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -145,7 +146,15 @@ flowchart LR
 <strong>Signature:</strong><br/>
 <div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
 </td>
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -155,6 +164,10 @@ flowchart LR
 </td>
 </tr>
 </table>
+
+<div style="margin: 10px 0; padding: 8px; background-color: #f0f8ff; border-left: 4px solid #007acc; font-size: 0.9rem;">
+<strong>ℹ️ Note:</strong> As per Internal Approval Matrix for the project
+</div>
 
 ---
 
@@ -229,17 +242,18 @@ flowchart LR
 
 ### 📋 **Department Sign-Off & Approval**
 
-<table style="width: 100%; display: inline-table; min-width: 1200px; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
+<table style="width: 100%; display: inline-table; min-width: 1400px; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
 <tr style="background-color: #f0f0f0;">
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">👔 **COO**</th>
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">🏗️ **Project Lead**</th>
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">⚙️ **Operations**</th>
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">💰 **Finance**</th>
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">🔍 **AML**</th>
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">📋 **Ownership & Execution**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">👨‍💼 **General Manager**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">👔 **COO**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">🏗️ **Project Manager**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">⚙️ **Operations**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">💰 **Finance**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">🔍 **AML**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">📋 **Ownership & Execution**</th>
 </tr>
 <tr style="height: 150px;">
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -247,7 +261,7 @@ flowchart LR
 <strong>Signature:</strong><br/>
 <div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
 </td>
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -255,7 +269,7 @@ flowchart LR
 <strong>Signature:</strong><br/>
 <div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
 </td>
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -263,7 +277,7 @@ flowchart LR
 <strong>Signature:</strong><br/>
 <div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
 </td>
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -271,7 +285,7 @@ flowchart LR
 <strong>Signature:</strong><br/>
 <div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
 </td>
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -279,7 +293,15 @@ flowchart LR
 <strong>Signature:</strong><br/>
 <div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
 </td>
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -346,17 +368,18 @@ flowchart LR
 
 ### 📋 **Department Sign-Off & Approval**
 
-<table style="width: 100%; display: inline-table; min-width: 1200px; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
+<table style="width: 100%; display: inline-table; min-width: 1400px; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
 <tr style="background-color: #f0f0f0;">
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">👔 **COO**</th>
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">🏗️ **Project Lead**</th>
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">⚙️ **Operations**</th>
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">💰 **Finance**</th>
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">🔍 **AML**</th>
-<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">📋 **Ownership & Execution**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">👨‍💼 **General Manager**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">👔 **COO**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">🏗️ **Project Manager**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">⚙️ **Operations**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">💰 **Finance**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">🔍 **AML**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 14.28%; font-size: 14px;">📋 **Ownership & Execution**</th>
 </tr>
 <tr style="height: 150px;">
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -364,7 +387,7 @@ flowchart LR
 <strong>Signature:</strong><br/>
 <div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
 </td>
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -372,7 +395,7 @@ flowchart LR
 <strong>Signature:</strong><br/>
 <div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
 </td>
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -380,7 +403,7 @@ flowchart LR
 <strong>Signature:</strong><br/>
 <div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
 </td>
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -388,7 +411,7 @@ flowchart LR
 <strong>Signature:</strong><br/>
 <div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
 </td>
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -396,7 +419,15 @@ flowchart LR
 <strong>Signature:</strong><br/>
 <div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
 </td>
-<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 14.28%;">
 <strong>Name:</strong><br/>
 <div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
 <strong>Date:</strong><br/>
@@ -588,5 +619,3 @@ flowchart LR
 - 😊 Customer Satisfaction Score
 
 ---
-
-
