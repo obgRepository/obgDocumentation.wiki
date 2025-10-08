@@ -12,15 +12,15 @@ This document contains high-level, executive summary flowcharts for management m
 flowchart LR
     Start([<b>Generate<br/>EOI Link</b>])
     
-    Start --> |1| Opt1[<b>1. Project Specific<br/>2. Agent Specific<br/>3. Company Level</b>]
+    Start --> |1| Opt1[<b>Type of Links<b> <br/><b>1. Project Specific<br/>2. Agent Specific<br/>3. Company Level</b>]
  
     
-    Opt1 --> Fill[<b>Fill Form and submit<br/>with Payment details</b>]
+    Opt1 --> Fill[<b>Customer Fills Form and submits<br/>Payment details<br/> & Documents</b>]
    
     Fill --> NotifyAll[<b>Notify All</b><br/>1. Customer<br/>2. Ext Agency<br/>3. Project Manager<br/>4. OBG Agent]
     NotifyAll --> ReadyStatus1[<b>Users:<br/>should see <br/>detail EOI report</b>]
 
-    Fill --> Approval{<b>3-Tier Approval</b><br/>✓ Finance<br/>✓ Operations<br/>✓ PM if payment < EOI amount}
+    Fill --> Approval{<b>3-Tier Approval</b><br/>✓ Finance For Payment<br/>✓ Operations for <br/>Customer details and docs<br/>✓ Project Manager <br/>if payment < EOI amount}
 
     
     Approval --> |Approved| ReadyStatus[<b>Status:<br/>Ready for<br/>Allocation</b>]
@@ -69,11 +69,11 @@ flowchart LR
 
 | Shape | Meaning | Example |
 |-------|---------|---------|
-| 🔵 **Rounded Rectangle** `([text])` | **Start/End Point** | Start of process or final endpoint |
-| 🟦 **Rectangle** `[text]` | **Process/Action** | A step or action to be performed |
-| 🔶 **Diamond** `{text}` | **Decision Point** | A question requiring Yes/No or multiple choices |
-| ➡️ **Arrow** `-->` | **Flow Direction** | Shows the sequence and direction of the process |
-| 🏷️ **Arrow Label** `|text|` | **Condition/Choice** | Describes the condition or option being selected |
+| 🔵 **Rounded Rectangle** `([text])` | **Start/End Point** | 
+| 🟦 **Rectangle** `[text]` | **Process/Action** | 
+| 🔶 **Diamond** `{text}` | **Decision Point** |
+| ➡️ **Arrow** `-->` | **Flow Direction** |
+| 🏷️ **Arrow Label** `|text|` | **Condition/Choice** |
 
 ``` 
 ```
