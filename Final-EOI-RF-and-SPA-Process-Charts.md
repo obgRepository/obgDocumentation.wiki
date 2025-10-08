@@ -8,19 +8,18 @@ This document contains high-level, executive summary flowcharts for management m
 ## 1. EOI Process - Project Pre Launch Flow
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px'}}}%%
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'16px'}, 'flowchart': {'nodeSpacing': 50, 'rankSpacing': 80, 'curve': 'basis', 'useMaxWidth': true}}}%%
 flowchart LR
     Start([<b>Generate<br/>EOI Link</b>])
     
-    Start --> |1| Opt1[<b>Type of Links<b> <br/><b>1. Project Specific<br/>2. Agent Specific<br/>3. Company Level</b>]
+    Start --> |1| Opt1[<b>Type of Links</b><br/><b>1. Project Specific<br/>2. Agent Specific<br/>3. Company Level</b>]
  
     
-    Opt1 --> Fill[<b>Customer Fills Form and submits<br/>Payment details<br/> & Documents</b>]
+    Opt1 --> Fill[<b>Customer Fills Form<br/>and submits<br/>Payment details<br/>& Documents</b>]
    
     Fill --> NotifyAll[<b>Notify All</b><br/>1. Customer<br/>2. Ext Agency<br/>3. Project Manager<br/>4. OBG Agent]
-    NotifyAll --> ReadyStatus1[<b>Users:<br/>should see <br/>detail EOI report</b>]
 
-    Fill --> Approval{<b>3-Tier Approval</b><br/>✓ Finance For Payment<br/>✓ Operations for <br/>Customer details and docs<br/>✓ Project Manager <br/>if payment < EOI amount}
+    Fill --> Approval[<b>3-Tier Approval</b><br/>✓ Finance For Payment<br/>✓ Operations for<br/>Customer details<br/>& docs<br/>✓ Project Manager<br/>if payment < EOI amount]
 
     
     Approval --> |Approved| ReadyStatus[<b>Status:<br/>Ready for<br/>Allocation</b>]
@@ -63,32 +62,100 @@ flowchart LR
     class NotifyAll,NotifyCancel,NotifyHold notifyStyle
 ```
 
+<div align="right">
+<small>
+
+**📊 Flowchart Legend**
+| Shape | Meaning |
+|-------|---------|
+| 🔵 **Stadium** | **Start/End Point** |
+| 🟦 **Rectangle** | **Process/Action** |
+| 🔶 **Diamond** | **Decision Point** |
+| ➡️ **Arrow** | **Flow Direction** |
+| 🏷️ **Label** | **Condition/Choice** |
+
+</small>
+</div>
+
 ---
 
-### 📊 Flowchart Legend
+### 📋 **Department Sign-Off & Approval**
 
-| Shape | Meaning | Example |
-|-------|---------|---------|
-| 🔵 **Rounded Rectangle** `([text])` | **Start/End Point** | 
-| 🟦 **Rectangle** `[text]` | **Process/Action** | 
-| 🔶 **Diamond** `{text}` | **Decision Point** |
-| ➡️ **Arrow** `-->` | **Flow Direction** |
-| 🏷️ **Arrow Label** `|text|` | **Condition/Choice** |
+<table style="width: 100%; min-width: 1200px; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
+<tr style="background-color: #f0f0f0;">
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">👔 **COO**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">🏗️ **Project Lead**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">⚙️ **Operations**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">💰 **Finance**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">🔍 **AML**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">📋 **Ownership & Execution**</th>
+</tr>
+<tr style="height: 150px;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+</tr>
+</table>
 
-``` 
-```
+---
+
 ## 2. CIF to RF Process Flow
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px'}}}%%
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'16px'}, 'flowchart': {'nodeSpacing': 50, 'rankSpacing': 80, 'curve': 'basis', 'useMaxWidth': true}}}%%
 flowchart LR
-    Start([CIF Link Sent<br/> with Pre Populated info]) --> Fill[Customer<br/>Fills CIF]
+    Start([CIF Link Sent<br/>with Pre-Populated<br/>info]) --> Fill[Customer<br/>Fills CIF]
     Fill --> NotifyAll[Notify All<br/>1. Customer<br/>2. Ext Agency<br/>3. Project Manager<br/>4. OBG Agent]
-    NotifyAll --> Gate{✓ Operations Verifies details <br/>✓ Compliance AML Check <br/>✓ Finance Verifies Payment}
+    NotifyAll --> Gate{✓ Operations<br/>Verifies details<br/>✓ Compliance<br/>AML Check<br/>✓ Finance<br/>Verifies Payment}
     Gate --> Booking[Create<br/>Booking]
    
-    Booking --> RF1[RF Sent to → Customer<br/>copy to Agent<br/>Ext Agency<br/>]
-    RF1 --> RF2[RF Sent to → Developer]
+    Booking --> RF1[RF Sent to<br/>Customer<br/>copy to Agent<br/>& Ext Agency]
+    RF1 --> RF2[RF Sent to<br/>Developer]
     
     RF1 --> Notify[Notify:<br/> PM & Operations]
     RF2 --> Notify[Notify:<br/> PM & Operations]
@@ -111,21 +178,98 @@ flowchart LR
     class NotifyAll notifyStyle
 ```
 
+<div align="right">
+<small>
 
-```
-```
+**📊 Flowchart Legend**
+| Shape | Meaning |
+|-------|---------|
+| 🔵 **Stadium** | **Start/End Point** |
+| 🟦 **Rectangle** | **Process/Action** |
+| 🔶 **Diamond** | **Decision Point** |
+| ➡️ **Arrow** | **Flow Direction** |
+| 🏷️ **Label** | **Condition/Choice** |
+
+</small>
+</div>
+
 ---
 
-## 2. SPA Process Flow
+### 📋 **Department Sign-Off & Approval**
+
+<table style="width: 100%; min-width: 1200px; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
+<tr style="background-color: #f0f0f0;">
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">👔 **COO**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">🏗️ **Project Lead**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">⚙️ **Operations**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">💰 **Finance**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">🔍 **AML**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">📋 **Ownership & Execution**</th>
+</tr>
+<tr style="height: 150px;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+</tr>
+</table>
+
+---
+
+## 3. SPA Process Flow
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px'}}}%%
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'16px'}, 'flowchart': {'nodeSpacing': 50, 'rankSpacing': 80, 'curve': 'basis', 'useMaxWidth': true}}}%%
 flowchart LR
     Start([SPA Process]) --> SPA1[SPA Sent to <br/>Customer & <br/>Received]
     SPA1 --> Notify[Notify:<br/> PM & Operations]
     
 
-    SPA1 --> SPA3[SPA Sent to →Developer & <br/> Received]
+    SPA1 --> SPA3[SPA Sent to<br/>Developer<br/>& Received]
     SPA3 --> Notify[Notify:<br/> PM & Operations]
 
     SPA3 --> Commission{Commission<br/>Paid?}
@@ -151,9 +295,86 @@ flowchart LR
     class NotifyAll notifyStyle
 ```
 
+<div align="right">
+<small>
 
-```
-```
+**📊 Flowchart Legend**
+| Shape | Meaning |
+|-------|---------|
+| 🔵 **Stadium** | **Start/End Point** |
+| 🟦 **Rectangle** | **Process/Action** |
+| 🔶 **Diamond** | **Decision Point** |
+| ➡️ **Arrow** | **Flow Direction** |
+| 🏷️ **Label** | **Condition/Choice** |
+
+</small>
+</div>
+
+---
+
+### 📋 **Department Sign-Off & Approval**
+
+<table style="width: 100%; min-width: 1200px; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
+<tr style="background-color: #f0f0f0;">
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">👔 **COO**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">🏗️ **Project Lead**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">⚙️ **Operations**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">💰 **Finance**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">🔍 **AML**</th>
+<th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">📋 **Ownership & Execution**</th>
+</tr>
+<tr style="height: 150px;">
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+<td style="border: 1px solid #333; padding: 20px; vertical-align: top; width: 16.66%;">
+<strong>Name:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Date:</strong><br/>
+<div style="border-bottom: 2px solid #666; height: 30px; margin: 8px 0; width: 100%;"></div>
+<strong>Signature:</strong><br/>
+<div style="border: 2px solid #666; height: 50px; margin: 8px 0; width: 100%;"></div>
+</td>
+</tr>
+</table>
+
 ---
 
 ## Key Process Points for Management
