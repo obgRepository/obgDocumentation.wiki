@@ -8,11 +8,11 @@ This document contains high-level, executive summary flowcharts for management m
 ## 1. EOI Process - Project Pre Launch Flow
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'16px'}, 'flowchart': {'nodeSpacing': 50, 'rankSpacing': 80, 'curve': 'basis', 'useMaxWidth': true}}}%%
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'1.2rem', 'fontFamily': 'Arial, sans-serif'}, 'flowchart': {'nodeSpacing': 60, 'rankSpacing': 100, 'curve': 'basis', 'useMaxWidth': true, 'htmlLabels': true}}}%%
 flowchart LR
     Start([<b>Generate<br/>EOI Link</b>])
     
-    Start --> |1| Opt1[<b>Type of Links</b><br/><b>1. Project Specific<br/>2. Agent Specific<br/>3. Company Level</b>]
+    Start --> |1| Opt1[<b>Type of EOI Links</b><br/><b>1. Project Specific<br/>2. Agent Specific<br/>3. Company Level</b>]
  
     
     Opt1 --> Fill[<b>Customer Fills Form<br/>and submits<br/>Payment details<br/>& Documents</b>]
@@ -22,12 +22,12 @@ flowchart LR
     Fill --> Approval[<b>3-Tier Approval</b><br/>✓ Finance For Payment<br/>✓ Operations for<br/>Customer details<br/>& docs<br/>✓ Project Manager<br/>if payment < EOI amount]
 
     
-    Approval --> |Approved| ReadyStatus[<b>Status:<br/>Ready for<br/>Allocation</b>]
+    Approval -->  ReadyStatus[<b>Status:<br/>Ready for<br/>Allocation</b>]
     
     ReadyStatus --> Actions{<b>Select<br/>Action</b>}
     
     %% AML Notification Block (Side Reference)
-    AMLNotifyBlock[<b>📧 AML Notification</b><br/>Automatic Email to AML<br/>with buyer details to<br/>initiate Screening]
+    AMLNotifyBlock[<b>📧 AML Notification</b><br/>Automatic Email to AML<br/>with buyer details & <br/>Passport to initiate Screening]
     
     %% AML Notification Connection (Dotted line to show it's a side process)
     ReadyStatus -.-> AMLNotifyBlock
@@ -47,7 +47,7 @@ flowchart LR
     
     Action1 --> End1([<b>End</b>])
     CancelPath --> Action2[<b>Fill Cancellation<br/>Form</b>]
-    Action2 --> InitiateRefund[<b>Initiate<br/>Refund</b>]
+    Action2 --> InitiateRefund[<b>Finance Initiate<br/>Refund</b>]
     InitiateRefund --> End2([<b>End</b>])
     
     HoldPath --> Action3[<b>Hold for<br/>Next Phase</b>]
@@ -77,7 +77,7 @@ flowchart LR
 ```
 
 <div align="right">
-<small>
+<small style="font-size: 0.7rem;">
 
 **📊 Flowchart Legend**
 | Shape | Meaning |
@@ -95,7 +95,7 @@ flowchart LR
 
 ### 📋 **Department Sign-Off & Approval**
 
-<table style="width:100%; display:inline-table; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
+<table style="width: 100%; display: inline-table; min-width: 1200px; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
 <tr style="background-color: #f0f0f0;">
 <th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">👔 **COO**</th>
 <th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">🏗️ **Project Lead**</th>
@@ -158,23 +158,40 @@ flowchart LR
 
 ---
 
-## 2. CIF to RF Process Flow
+## 2. CIF to RF Process Flow (On Post Launc)
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'16px'}, 'flowchart': {'nodeSpacing': 50, 'rankSpacing': 80, 'curve': 'basis', 'useMaxWidth': true}}}%%
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'1.1rem', 'fontFamily': 'Arial, sans-serif', 'primaryColor': '#ffffff', 'primaryTextColor': '#000000'}, 'flowchart': {'nodeSpacing': 80, 'rankSpacing': 120, 'curve': 'basis', 'useMaxWidth': true, 'htmlLabels': true, 'padding': 15}}}%%
 flowchart LR
-    Start([CIF Link Sent<br/>with Pre-Populated<br/>info]) --> Fill[Customer<br/>Fills CIF]
-    Fill --> NotifyAll[Notify All<br/>1. Customer<br/>2. Ext Agency<br/>3. Project Manager<br/>4. OBG Agent]
-    NotifyAll --> Gate{✓ Operations<br/>Verifies details<br/>✓ Compliance<br/>AML Check<br/>✓ Finance<br/>Verifies Payment}
-    Gate --> Booking[Create<br/>Booking]
+    Start([CIF Link Sent<br/>with Pre-Populated<br/>info]) --> Fill[Customer<br/>Submits  CIF Form]
+    Fill --> Gate1{✓ Operations<br/>Verifies details}
+    Gate1 --> Booking[Create<br/>Booking]
    
-    Booking --> RF1[RF Sent to<br/>Customer<br/>copy to Agent<br/>& Ext Agency]
-    RF1 --> RF2[RF Sent to<br/>Developer]
+    Booking --> RF1[<b>RF Sent to:</b><br/>• Customer<br/>• OBG Agent<br/>• Ext Agency]
+    RF1 --> Gate2{<b>✓ Compliance</b><br/>AML Check<br/><b>✓ Finance</b><br/>Verifies Payment}
+    Gate2 --> RF2[<b>RF Sent to</b><br/><b>Developer</b>]
     
-    RF1 --> Notify[Notify:<br/> PM & Operations]
-    RF2 --> Notify[Notify:<br/> PM & Operations]
+    RF2 --> RFReceived[<b>Signed RF</b><br/><b>Received</b>]
+    RFReceived --> SPAStart[SPA Process]
     
-    Notify --> SPAStart[SPA Process]
+    %% Notification Blocks (Side References)
+    NotifyBlock1[<b>📧 Notify All</b><br/>• Customer<br/>• Ext Agency<br/>• Project Manager<br/>• OBG Agent]
+  
+    
+    NotifyBlock3[<b>📧 Notify All</b><br/>• Customer<br/>• Ext Agency<br/>• Project Manager<br/>• OBG Agent]
+
+    
+    NotifyBlock5[<b>📧 Notify All</b><br/>• Customer<br/>• Ext Agency<br/>• Project Manager<br/>• OBG Agent]
+    
+    NotifyBlock6[<b>📧 Notify All</b><br/>• Customer<br/>• Ext Agency<br/>• Project Manager<br/>• OBG Agent]
+    
+    %% Notification Connections (Dotted lines to show they're side processes)
+    Start -.-> NotifyBlock1
+    Fill -.-> NotifyBlock1
+    Booking -.-> NotifyBlock3
+    RF1 -.-> NotifyBlock3
+    RF2 -.-> NotifyBlock5
+    RFReceived -.-> NotifyBlock6
  
     
     classDef trackStyle fill:#E6E6FA,stroke:#9370DB,stroke-width:2px
@@ -182,18 +199,19 @@ flowchart LR
     classDef gateStyle fill:#FFD700,stroke:#FF8C00,stroke-width:3px
     classDef successStyle fill:#90EE90,stroke:#228B22,stroke-width:2px
     classDef warningStyle fill:#FFE5B4,stroke:#FF8C00,stroke-width:2px
-    classDef notifyStyle fill:#E6E6FA,stroke:#9370DB,stroke-width:2px
+    classDef notifyStyle fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,stroke-dasharray: 5 5
     
-    class RF1,RF2,RF3,RF4,SPA1,SPA2,SPA3,SPA4 trackStyle
-    class Fill,Verify,Booking,Notify,RFStart,SPAStart,Wait processStyle
-    class Gates,Commission gateStyle
+    class RF1,RF2 trackStyle
+    class Fill,Booking,RFReceived,SPAStart processStyle
+    class Gate1,Gate2 gateStyle
+    class Start successStyle
     class Complete,End successStyle
     class Pending warningStyle
-    class NotifyAll notifyStyle
+    class NotifyBlock1,NotifyBlock3,NotifyBlock5,NotifyBlock6 notifyStyle
 ```
 
 <div align="right">
-<small>
+<small style="font-size: 0.7rem;">
 
 **📊 Flowchart Legend**
 | Shape | Meaning |
@@ -211,7 +229,7 @@ flowchart LR
 
 ### 📋 **Department Sign-Off & Approval**
 
-<table style="width: 100%; min-width: 1200px; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
+<table style="width: 100%; display: inline-table; min-width: 1200px; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
 <tr style="background-color: #f0f0f0;">
 <th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">👔 **COO**</th>
 <th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">🏗️ **Project Lead**</th>
@@ -277,7 +295,7 @@ flowchart LR
 ## 3. SPA Process Flow
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'16px'}, 'flowchart': {'nodeSpacing': 50, 'rankSpacing': 80, 'curve': 'basis', 'useMaxWidth': true}}}%%
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'1.2rem', 'fontFamily': 'Arial, sans-serif'}, 'flowchart': {'nodeSpacing': 60, 'rankSpacing': 100, 'curve': 'basis', 'useMaxWidth': true, 'htmlLabels': true}}}%%
 flowchart LR
     Start([SPA Process]) --> SPA1[SPA Sent to <br/>Customer & <br/>Received]
     SPA1 --> Notify[Notify:<br/> PM & Operations]
@@ -310,7 +328,7 @@ flowchart LR
 ```
 
 <div align="right">
-<small>
+<small style="font-size: 0.7rem;">
 
 **📊 Flowchart Legend**
 | Shape | Meaning |
@@ -328,7 +346,7 @@ flowchart LR
 
 ### 📋 **Department Sign-Off & Approval**
 
-<table style="width: 100%; min-width: 1200px; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
+<table style="width: 100%; display: inline-table; min-width: 1200px; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
 <tr style="background-color: #f0f0f0;">
 <th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">👔 **COO**</th>
 <th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">🏗️ **Project Lead**</th>
