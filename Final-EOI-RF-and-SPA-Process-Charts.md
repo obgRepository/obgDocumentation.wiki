@@ -8,18 +8,17 @@ This document contains high-level, executive summary flowcharts for management m
 ## 1. EOI Process - Project Pre Launch Flow
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'1.2rem', 'fontFamily': 'Arial, sans-serif'}, 'flowchart': {'nodeSpacing': 60, 'rankSpacing': 100, 'curve': 'basis', 'useMaxWidth': true, 'htmlLabels': true}}}%%
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'1.3rem', 'fontFamily': 'Arial, sans-serif'}, 'flowchart': {'nodeSpacing': 80, 'rankSpacing': 120, 'curve': 'basis', 'useMaxWidth': true, 'htmlLabels': true, 'padding': 15}}}%%
 flowchart LR
     Start([<b>Generate<br/>EOI Link</b>])
     
     Start --> |1| Opt1[<b>Type of EOI Links</b><br/><b>1. Project Specific<br/>2. Agent Specific<br/>3. Company Level</b>]
- 
-    
-    Opt1 --> Fill[<b>Customer Fills Form<br/>and submits<br/>Payment details<br/>& Documents</b>]
+
+    Opt1 --> Fill[<b>Customer Fills Form<br/>and submits Payment<br/>details & Documents</b>]
    
     Fill --> NotifyAll[<b>Notify All</b><br/>1. Customer<br/>2. Ext Agency<br/>3. Project Manager<br/>4. OBG Agent]
 
-    Fill --> Approval[<b>3-Tier Approval</b><br/>✓ Finance For Payment<br/>✓ Operations for<br/>Customer details<br/>& docs<br/>✓ Project Manager<br/>if payment < EOI amount]
+    Fill --> Approval[<b>3-Tier Approval</b><br/>✓ Finance For Payment<br/>✓ Operations for Customer<br/>details & docs<br/>✓ Project Manager<br/>if payment < EOI amount]
 
     
     Approval -->  ReadyStatus[<b>Status:<br/>Ready for<br/>Allocation</b>]
@@ -27,7 +26,7 @@ flowchart LR
     ReadyStatus --> Actions{<b>Select<br/>Action</b>}
     
     %% AML Notification Block (Side Reference)
-    AMLNotifyBlock[<b>📧 AML Notification</b><br/>Automatic Email to AML<br/>with buyer details & <br/>Passport to initiate Screening]
+    AMLNotifyBlock[<b>📧 AML Notification</b><br/>Automatic Email to AML<br/>with buyer details &<br/>Passport to initiate Screening]
     
     %% AML Notification Connection (Dotted line to show it's a side process)
     ReadyStatus -.-> AMLNotifyBlock
@@ -41,7 +40,7 @@ flowchart LR
     DiscountCheck --> |No Discount| Action1[<b>Create Deal<br/>Create Sales Offer<br/>Send CIF</b>]
     
     DiscountCheck --> |Discount > 0| DiscountApproval{<b>Authorized<br/>Approval ℹ️</b>}
-    DiscountApproval --> |Rejected| RejectionOptions[<b>⚠️ Discount Rejected</b><br/>• No Deal<br/>• Discount Negotiation<br/>• Deal Accepted without Discount]
+    DiscountApproval --> |Rejected| RejectionOptions[<b>⚠️ Discount Rejected</b><br/>• No Deal<br/>• Discount Negotiation<br/>• Deal Accepted<br/>without Discount]
     DiscountApproval --> |Approved| ApplyDiscount[<b>Apply Discount<br/>on Unit</b>]
     ApplyDiscount --> Action1
     
@@ -77,7 +76,7 @@ flowchart LR
 ```
 
 <div align="right">
-<small style="font-size: 0.7rem;">
+<small style="font-size: 0.5rem;">
 
 **📊 Flowchart Legend**
 | Shape | Meaning |
@@ -174,17 +173,17 @@ flowchart LR
 ## 2. CIF to RF Process Flow (On Post Launc)
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'1.1rem', 'fontFamily': 'Arial, sans-serif', 'primaryColor': '#ffffff', 'primaryTextColor': '#000000'}, 'flowchart': {'nodeSpacing': 80, 'rankSpacing': 120, 'curve': 'basis', 'useMaxWidth': true, 'htmlLabels': true, 'padding': 15}}}%%
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'1.3rem', 'fontFamily': 'Arial, sans-serif', 'primaryColor': '#ffffff', 'primaryTextColor': '#000000'}, 'flowchart': {'nodeSpacing': 90, 'rankSpacing': 130, 'curve': 'basis', 'useMaxWidth': true, 'htmlLabels': true, 'padding': 15}}}%%
 flowchart LR
-    Start([CIF Link Sent<br/>with Pre-Populated<br/>info]) --> Fill[Customer<br/>Submits  CIF Form]
+    Start([CIF Link Sent<br/>with Pre-Populated info]) --> Fill[Customer<br/>Submits CIF Form]
     Fill --> Gate1{✓ Operations<br/>Verifies details}
     Gate1 --> Booking[Create<br/>Booking]
    
     Booking --> RF1[<b>RF Sent to:</b><br/>• Customer<br/>• OBG Agent<br/>• Ext Agency]
-    RF1 --> Gate2{<b>✓ Compliance</b><br/>AML Check<br/><b>✓ Finance</b><br/>Verifies Payment}
+    RF1 --> Gate2{<b>✓ Compliance</b><br/>AML Check<br/><b>✓ Finance</b><br/>Payment Check}
     Gate2 --> RF2[<b>RF Sent to</b><br/><b>Developer</b>]
     
-    RF2 --> RFReceived[<b>Signed RF</b><br/><b>Received</b>]
+    RF2 --> RFReceived[<b>Signed RF<br/>Received</b>]
     RFReceived --> SPAStart[SPA Process]
     
     %% Notification Blocks (Side References)
@@ -224,7 +223,7 @@ flowchart LR
 ```
 
 <div align="right">
-<small style="font-size: 0.7rem;">
+<small style="font-size: 0.5rem;">
 
 **📊 Flowchart Legend**
 | Shape | Meaning |
@@ -317,40 +316,45 @@ flowchart LR
 ## 3. SPA Process Flow
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'1.2rem', 'fontFamily': 'Arial, sans-serif'}, 'flowchart': {'nodeSpacing': 60, 'rankSpacing': 100, 'curve': 'basis', 'useMaxWidth': true, 'htmlLabels': true}}}%%
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'1.3rem', 'fontFamily': 'Arial, sans-serif'}, 'flowchart': {'nodeSpacing': 80, 'rankSpacing': 120, 'curve': 'basis', 'useMaxWidth': true, 'htmlLabels': true, 'padding': 15}}}%%
 flowchart LR
-    Start([SPA Process]) --> SPA1[SPA Sent to <br/>Customer & <br/>Received]
-    SPA1 --> Notify[Notify:<br/> PM & Operations]
+    Start([SPA Process]) --> SPA1[SPA Sent to Customer<br/>Soft or Hard Copy<br/>for Signing & Payment]
+    SPA1 --> SPA2[Signed SPA Received<br/>from Customer]
+    SPA2 --> SPA3[Finance Confirms<br/>Payment Clearance]
+    SPA3 --> SPA4[SPA Sent to<br/>Developer for Signing]
+    SPA4 --> SPA5[Signed SPA Received<br/>from Developer]
+    SPA5 --> SPA6[Commission Received<br/>& Updated by <br/>Finance]
+    SPA6 --> SPA7[Commission Paid]
     
-
-    SPA1 --> SPA3[SPA Sent to<br/>Developer<br/>& Received]
-    SPA3 --> Notify[Notify:<br/> PM & Operations]
-
-    SPA3 --> Commission{Commission<br/>Paid?}
+    SPA7 --> End([End])
     
-    Commission --> |Yes| Complete[✓ Update Booking]
-    Commission --> |No| Pending[⚠ Pending]
+    %% Notification Blocks (Side References)
+    NotifyBlock1[<b>📧 Notify All</b><br/>• Customer<br/>• Ext Agency<br/>• Project Manager<br/>• OBG Agent]
+    NotifyBlock2[<b>📧 Notify All</b><br/>• Customer<br/>• Ext Agency<br/>• Project Manager<br/>• OBG Agent]
+    NotifyBlock3[<b>📧 Notify All</b><br/>• Customer<br/>• Ext Agency<br/>• Project Manager<br/>• OBG Agent]
     
-    Complete --> End([End])
-    Pending -.-> Commission
+    %% Notification Connections (Dotted lines to show they're side processes)
+    SPA1 -.-> NotifyBlock1
+    SPA2 -.-> NotifyBlock1
+    SPA4 -.-> NotifyBlock2
+    SPA5 -.-> NotifyBlock3
     
-    classDef trackStyle fill:#E6E6FA,stroke:#9370DB,stroke-width:2px
-    classDef processStyle fill:#87CEEB,stroke:#4682B4,stroke-width:2px
-    classDef gateStyle fill:#FFD700,stroke:#FF8C00,stroke-width:3px
-    classDef successStyle fill:#90EE90,stroke:#228B22,stroke-width:2px
-    classDef warningStyle fill:#FFE5B4,stroke:#FF8C00,stroke-width:2px
-    classDef notifyStyle fill:#E6E6FA,stroke:#9370DB,stroke-width:2px
+    classDef processStyle fill:#87CEEB,stroke:#4682B4,stroke-width:3px
+    classDef approvalStyle fill:#FFE5B4,stroke:#FF8C00,stroke-width:3px
+    classDef actionStyle fill:#90EE90,stroke:#228B22,stroke-width:3px
+    classDef rejectStyle fill:#FFB6C1,stroke:#DC143C,stroke-width:3px
+    classDef notifyStyle fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,stroke-dasharray: 5 5
+    classDef statusStyle fill:#98FB98,stroke:#228B22,stroke-width:3px
+    classDef optionsStyle fill:#FFF8DC,stroke:#DAA520,stroke-width:3px
     
-    class RF1,RF2,RF3,RF4,SPA1,SPA2,SPA3,SPA4 trackStyle
-    class Fill,Verify,Booking,Notify,RFStart,SPAStart,Wait processStyle
-    class Gates,Commission gateStyle
-    class Complete,End successStyle
-    class Pending warningStyle
-    class NotifyAll notifyStyle
+    class SPA1,SPA2,SPA3,SPA4,SPA5,SPA6,SPA7 processStyle
+    class Start actionStyle
+    class End actionStyle
+    class NotifyBlock1,NotifyBlock2,NotifyBlock3 notifyStyle
 ```
 
 <div align="right">
-<small style="font-size: 0.7rem;">
+<small style="font-size: 0.5rem;">
 
 **📊 Flowchart Legend**
 | Shape | Meaning |
@@ -619,3 +623,10 @@ flowchart LR
 - 😊 Customer Satisfaction Score
 
 ---
+
+<div style="margin: 20px 0; padding: 15px; background-color: #f8f9fa; border: 2px solid #007acc; border-radius: 8px; text-align: center;">
+<strong style="font-size: 1.1rem; color: #007acc;">📊 After all steps we should be able to generate an EOI report which is currently used by Sabha in Google sheet</strong>
+</div>
+
+---
+
