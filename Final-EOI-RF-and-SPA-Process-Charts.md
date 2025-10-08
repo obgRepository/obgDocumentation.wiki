@@ -95,7 +95,7 @@ flowchart LR
 
 ### 📋 **Department Sign-Off & Approval**
 
-<table style="width: 100%; min-width: 1200px; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
+<table style="width:100%; display:inline-table; border-collapse: collapse; border: 2px solid #333; table-layout: fixed; margin: 0; padding: 0;">
 <tr style="background-color: #f0f0f0;">
 <th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">👔 **COO**</th>
 <th style="border: 1px solid #333; padding: 12px; text-align: center; width: 16.66%; font-size: 14px;">🏗️ **Project Lead**</th>
