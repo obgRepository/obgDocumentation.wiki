@@ -318,7 +318,7 @@ flowchart LR
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': { 'fontSize':'1.3rem', 'fontFamily': 'Arial, sans-serif'}, 'flowchart': {'nodeSpacing': 80, 'rankSpacing': 120, 'curve': 'basis', 'useMaxWidth': true, 'htmlLabels': true, 'padding': 15}}}%%
 flowchart LR
-    Start([SPA Process]) --> SPA1[SPA Sent to Customer<br/>Soft or Hard Copy<br/>for Signing & Payment]
+    Start([SPA Process]) --> SPA1[SPA Sent to Customer<br/>Soft or Hard Copy<br/>for Signing <br/> & Payment]
     SPA1 --> SPA2[Signed SPA Received<br/>from Customer]
     SPA2 --> SPA3[Finance Confirms<br/>Payment Clearance]
     SPA3 --> SPA4[SPA Sent to<br/>Developer for Signing]
