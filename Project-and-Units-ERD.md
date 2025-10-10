@@ -115,15 +115,7 @@ erDiagram
         string Status__c
     }
     
-    Payment_Transaction__c {
-        Id Id PK
-        string Name
-        lookup Booking__c FK
-        lookup Account_Master__c FK
-        decimal Amount__c
-        string Mode__c
-        string Status__c
-    }
+
 ```
 
 ---
@@ -348,68 +340,9 @@ Tower__c / Unit__c
 | VAT_Amount__c | Currency | VAT amount |
 | Total_Amount__c | Currency | Total amount |
 
-### Payment_Transaction__c (Payments/Receipts)
-| Field | Type | Description |
-|-------|------|-------------|
-| Name | String | Receipt number |
-| Booking__c | Lookup | Link to Booking |
-| Account_Master__c | Lookup | Link to Account |
-| Amount__c | Currency | Payment amount |
-| Mode__c | Picklist | Cash, Cheque, Transfer |
-| Receipt_Date__c | Date | Payment date |
-| Status__c | Picklist | Cleared, Pending, Bounced |
-| Amount_Towards__c | Picklist | Installment, Admin, DLD, etc. |
-| Paid_Amount__c | Currency | Amount paid |
-| Remaining_Amount__c | Currency | Balance amount |
-| Payment_Towards__c | String | Payment description |
+
 
 ---
-
-## Data Flow Diagrams
-
-### EOI to Booking Flow
-
-```mermaid
-flowchart LR
-    A[Customer Interest] --> B[EOI Created]
-    B --> C{Approval Process}
-    C -->|Approved| D[Unit Allocated]
-    C -->|Rejected| E[EOI Rejected]
-    D --> F[Deal Created]
-    F --> G[Quotation Generated]
-    G --> H[CIF Sent]
-    H --> I[Booking Created]
-    I --> J[RF Process]
-    J --> K[SPA Process]
-    K --> L[Payment Transactions]
-    L --> M[Unit Handover]
-    
-    style B fill:#E6F3FF
-    style D fill:#FFF4E6
-    style I fill:#E6FFE6
-    style M fill:#90EE90
-```
-
-### Payment Flow
-
-```mermaid
-flowchart TB
-    A[Booking Created] --> B[Payment Plan Generated]
-    B --> C[Invoices Created]
-    C --> D[Customer Makes Payment]
-    D --> E[Payment Transaction Recorded]
-    E --> F[Allocated to Account Master]
-    F --> G{Payment Type}
-    G -->|Installment| H[Escrow Account]
-    G -->|Admin/DLD| I[Current Account]
-    H --> J[Track Payment Status]
-    I --> J
-    J --> K[Update Booking Status]
-    
-    style E fill:#E6E6FA
-    style H fill:#FFE5B4
-    style I fill:#FFE5B4
-```
 
 ---
 
